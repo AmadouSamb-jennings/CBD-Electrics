@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Radar for CBD Electrics</title>
 <meta name="claude:search" content="A demo lead finder and office assistant for an electrical subcontractor in Kent and London. It shows this week's jobs to chase, new construction projects with the decision-maker's details, tenders, council planning applications, follow-ups, a voice agent for missed calls, a quote builder and an approved-list paperwork checklist. Clean white app with a left menu and purple accents.">
@@ -117,7 +117,7 @@ main{padding:28px 28px 64px;min-height:calc(100vh - 61px)}
   <div class="tiles" id="weekTiles"></div>
   <div class="two-col">
     <div class="card"><h2>Do these today</h2><ol class="todo" id="todo"></ol></div>
-    <div class="card"><h2>Calls answered for you</h2><div id="weekCalls"></div><p class="note">Example calls for the demo.</p></div>
+    <div class="card"><h2>Calls you couldn't get to</h2><div id="weekCalls"></div><p class="note">Example calls for the demo.</p></div>
   </div>
   <h2 class="sec">Best new projects</h2>
   <div class="rows" id="weekRows"></div>
@@ -266,17 +266,18 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
 .mini span{color:var(--mute);font-size:13px;margin-inline-start:auto}
 </style>
 <section class="view" id="v-calls" hidden>
-  <div class="ph"><h1>Calls</h1><p>Every call your assistant answers is written up here: who rang, why, the details, and what happens next. Nothing gets lost when you're on site.</p></div>
+  <div class="ph"><h1>Calls</h1><p>Your assistant replaces your voicemail. Calls always ring your phone first, and you take them as normal. It only picks up when you can't, and every call it takes is written up here: who rang, why, the details, and what happens next.</p></div>
   <div class="live"><div><b>Hear it for real</b><p>Talk to CBD's assistant yourself. Press Talk on the page that opens, then come back here.</p></div>
     <a class="livebtn" href="https://dashboard.vapi.ai/assistants/f18f35d7-a268-4124-b32a-7cc709b07135" target="_blank" rel="noopener">Talk to CBD's assistant</a></div>
   <div class="two-col">
     <div class="rows" id="callList"></div>
     <div class="card"><h2>How it handles calls</h2><ol class="steps">
-      <li><b>1</b><span>Your phone rings first. It only answers after 4 rings, or out of hours.</span></li>
-      <li><b>2</b><span>Takes their name, number, email and address, then the job, when it starts and when they need a price.</span></li>
-      <li><b>3</b><span>Books a callback into your calendar. It never quotes prices.</span></li>
-      <li><b>4</b><span>Emergencies get safety advice, then go straight to the on-call mobile.</span></li>
-      <li><b>5</b><span>Writes the call up here with a summary and the full transcript, and texts you.</span></li></ol></div>
+      <li><b>1</b><span>Your phone always rings first. If you answer, it stays out of the way.</span></li>
+      <li><b>2</b><span>If you don't pick up after about 20 seconds, or it's out of hours, it answers where your voicemail would.</span></li>
+      <li><b>3</b><span>Takes their name, number, email and address, then the job, when it starts and when they need a price.</span></li>
+      <li><b>4</b><span>Books a callback into your calendar. It never quotes prices.</span></li>
+      <li><b>5</b><span>Emergencies get safety advice, then go straight to the on-call mobile.</span></li>
+      <li><b>6</b><span>Writes the call up here with a summary and the full transcript, and texts you.</span></li></ol></div>
   </div>
   <p class="note">The calls on this page are made up to show how it works. Callers, companies and numbers are invented.</p>
 </section>
@@ -302,31 +303,60 @@ tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
 .qtotal{font-size:clamp(36px,6vw,52px);font-weight:700;letter-spacing:-.03em;color:var(--p);line-height:1.1;margin:4px 0 10px}
 .qrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .qrow:first-child{border-top:0}.qrow span{display:block;color:var(--mute);font-size:14px}
+.qgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qform{display:grid;gap:14px}.qform .qtot{margin:0;background:var(--soft,transparent)}
+.qtiles button small{display:block}
+.qitems{display:grid;gap:6px;margin:8px 0}
+.qi{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.qi small{color:var(--mute)}.qi input{width:72px;flex:none}
+.qdoc{font-size:14px;line-height:1.45;overflow:hidden}
+.qh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--p)}
+.qh span{display:block;color:var(--mute)}.qco{font-size:20px;letter-spacing:-.01em}
+.qmeta{text-align:right}.qmeta b{font-size:20px;display:block}
+.qto{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0}.qto span{display:block;color:var(--mute)}
+@media (max-width:560px){.qto{grid-template-columns:1fr}.qmeta{text-align:left}}
+.qdoc .scroll{overflow-x:auto}
+.qt{width:100%;border-collapse:collapse;min-width:520px}
+.qt th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 6px}
+.qt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.qt th:not(:first-child),.qt td:not(:first-child){text-align:right;white-space:nowrap}
+.qsum{margin:12px 0 0 auto;max-width:380px}
+.qsum>div{display:flex;justify-content:space-between;padding:5px 0}
+.qsum .qgt{border-top:2px solid var(--p);margin-top:4px;padding-top:8px;font-size:17px}
+.qnote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.qterms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.qterms ul{margin:6px 0 0;padding-left:18px}.qterms li{margin:3px 0}
+@media (max-width:760px){.qterms{grid-template-columns:1fr}}
+.qsign{margin:16px 0 0;color:var(--mute)}
+@media print{body.printq *{visibility:hidden}body.printq #qDoc,body.printq #qDoc *{visibility:visible}body.printq #qDoc{position:absolute;inset:0;border:0;box-shadow:none;color:#000;background:#fff}body.printq .qdoc .scroll{overflow:visible}}
 </style>
 <section class="view" id="v-quotes" hidden>
-  <div class="ph"><h1>Quotes</h1><p>Three questions and the price is done, from your own rates. Send it from here and the chasers are set for you.</p></div>
-  <div class="two-col">
+  <div class="ph"><h1>Quotes</h1><p>Pick the job and the size. The quote is built line by line from CBD's own labour rate and materials prices, laid out the way a main contractor expects: itemised, with exclusions, terms and the right VAT wording.</p></div>
+  <div class="qgrid">
     <div class="card qform">
       <div class="f"><label for="qFor"><b>1.</b> Who's it for?</label><select id="qFor"></select></div>
       <div class="f"><span class="flabel"><b>2.</b> What's the job?</span><div class="qtiles">
-        <button data-qt="flat" aria-pressed="true"><b>Flats or studios</b><small>Priced per unit</small></button>
-        <button data-qt="plot" aria-pressed="false"><b>New-build houses</b><small>Priced per house</small></button>
-        <button data-qt="cat" aria-pressed="false"><b>Office or shop fit-out</b><small>Priced per m²</small></button>
-        <button data-qt="ref" aria-pressed="false"><b>Commercial refurb</b><small>Priced per m²</small></button></div></div>
-      <div class="f"><label for="qQty"><b>3.</b> <span id="qUnit">How many units</span></label><input id="qQty" type="number" min="0" inputmode="numeric" value="12"></div>
-      <details class="rates"><summary>Your rates and extras</summary>
-        <div class="pair"><div class="f"><label for="qRate">Rate (£)</label><input id="qRate" type="number" min="0" value="3200"></div><div class="f"><label for="qMar">Margin (%)</label><input id="qMar" type="number" min="0" value="15"></div></div>
-        <div class="pair"><div class="f"><label for="qTest">Testing and certs (%)</label><input id="qTest" type="number" min="0" value="4"></div><div class="f"><label for="qPre">Prelims (%)</label><input id="qPre" type="number" min="0" value="8"></div></div>
-        <p class="note" style="margin:0">Example rates. CBD sets these once and every quote uses them.</p></details>
+        <button data-qt="flat" aria-pressed="true"><b>New-build flats</b><small>Priced per flat</small></button>
+        <button data-qt="house" aria-pressed="false"><b>New-build houses</b><small>Priced per house</small></button>
+        <button data-qt="office" aria-pressed="false"><b>Office or shop fit-out</b><small>Priced by floor area</small></button>
+        <button data-qt="rewire" aria-pressed="false"><b>Commercial rewire</b><small>Priced by floor area</small></button>
+        <button data-qt="eicr" aria-pressed="false"><b>Landlord safety checks</b><small>EICRs, priced each</small></button></div></div>
+      <div class="f" id="qHowWrap"><label for="qQty"><b>3.</b> <span id="qUnit">How many flats?</span></label><input id="qQty" type="number" min="0" inputmode="numeric" value="12"></div>
+      <details class="rates" id="qItemsWrap"><summary>What's in each one</summary><div id="qItems" class="qitems"></div><p class="note" style="margin:0">Taken off the drawings. Change any count and the quote updates.</p></details>
+      <details class="rates"><summary>CBD's rates, VAT and extras</summary>
+        <div class="pair"><div class="f"><label for="qRate">Labour rate (£ per hour)</label><input id="qRate" type="number" min="0" step="0.5" value="40"></div><div class="f"><label for="qOP">Overheads and profit (%)</label><input id="qOP" type="number" min="0" value="15"></div></div>
+        <div class="pair"><div class="f"><label for="qPre">Preliminaries (%)</label><input id="qPre" type="number" min="0" value="5"></div><div class="f"><label for="qVat">VAT</label><select id="qVat"><option value="zero">New homes: 0%</option><option value="reverse">Contractor: reverse charge</option><option value="standard">Direct client: 20%</option></select></div></div>
+        <div class="pair"><div class="f"><label for="qExtraDesc">Anything else (description)</label><input id="qExtraDesc" type="text" placeholder="e.g. Temporary lighting during the build"></div><div class="f"><label for="qExtra">Amount (£)</label><input id="qExtra" type="number" min="0" value=""></div></div>
+        <p class="note" style="margin:0">Sample rates: £40 an hour for a qualified electrician (£320 a day) and current trade prices for materials. CBD puts in its own figures once and every quote uses them.</p></details>
+      <div class="card qtot"><span class="flabel" id="qTotalLbl">Total payable</span><div class="qtotal" id="qTotal">£0</div><p class="meta" id="qPerUnit" style="margin:0"></p>
+      <div class="dacts" style="margin-top:14px"><button class="pri" id="qSend">Send quote</button><button id="qPrint">Save as PDF</button><button id="qCopy">Copy</button><span class="note" id="qMsg" style="margin:0"></span></div>
+      <p class="note" style="margin-bottom:0">Once it's sent, it's chased on day 2, 7 and 14 automatically.</p></div>
     </div>
-    <div class="card"><span class="flabel">Total, excluding VAT</span><div class="qtotal" id="qTotal">£0</div>
-      <table><tbody id="qTable"></tbody></table>
-      <div class="dacts" style="margin-top:16px"><button class="pri" id="qSend">Send quote</button><button id="qCopy">Copy</button><span class="note" id="qMsg" style="margin:0"></span></div>
-      <p class="note">Once it's sent, it's chased on day 2, 7 and 14 automatically.</p></div>
+    <div class="card qdoc" id="qDoc"></div>
   </div>
   <h2 class="sec">Quotes out</h2>
   <div class="card" id="qList"></div>
-  <p class="note">This is a quick budget price from per-unit rates. For full tenders, CBD's own pricing sheet can be loaded in so every line item comes from its real costs.</p>
 </section>
 
 
@@ -414,7 +444,7 @@ input[type=range]{width:100%;accent-color:var(--p);min-height:44px}
     <div>Usually a company name</div><div>The decision-maker, their published phone and email, and what to say</div>
     <div>Planning only</div><div>Planning, contractor appointments, tenders, awarded contracts and contractors recruiting</div>
     <div>You write every email and remember every follow-up</div><div>Emails, call scripts and follow-up dates ready for every lead</div>
-    <div>Missed calls go to the next electrician</div><div>Every call answered, details texted to you</div>
+    <div>Missed calls go to voicemail, and most callers ring the next electrician</div><div>Your phone rings first. If you can't answer, your assistant takes the details instead of voicemail and texts you</div>
     <div>Nothing on getting approved</div><div>What each contractor needs, and CBD's paperwork ready to send</div>
     <div>Same service for everyone</div><div>Set up around CBD and run by a person you can call</div>
   </div>
@@ -576,7 +606,7 @@ const MCT={'Jenner Group':'01303 255 444 · enquiries@jenner-group.co.uk','Bellw
 const SEQ=[['Day 0','Email','Intro email'],['Day 1','Call','First call'],['Day 5','Email','Follow-up email'],['Day 8','Call','Second call'],['Day 12','Email','Your paperwork and a meeting request']];
 const CALLS={
  mc:{m:[
-  ['ai','Good afternoon, CBD Electrics. The team are out on site at the moment, so I\'m their assistant. How can I help?'],
+  ['ai','Good afternoon, CBD Electrics. Sorry, the team can\'t get to the phone right now. I\'m their assistant, so I can take your details and get someone to call you back. How can I help?'],
   ['them','Hi, it\'s Dan, site manager at Harbourside Build. We\'ve got 12 flats going up in Swanscombe and need an electrical price.'],
   ['ai','Thanks, Dan. Is that first and second fix for all 12 flats, plus the landlord supply and communal lighting?'],
   ['them','Yes, the full package. Drawings are ready.'],
@@ -593,7 +623,7 @@ const CALLS={
   ['ai','I\'ve booked a call back from the director tomorrow at 8am. You\'ll get a text confirming that now. Thanks, Dan.']],
   pipe:'Harbourside Build: 12 flats, Swanscombe'},
  ll:{m:[
-  ['ai','Good morning, CBD Electrics. The team are on site right now, so I\'m their assistant. How can I help?'],
+  ['ai','Good morning, CBD Electrics. Sorry, the team can\'t get to the phone right now. I\'m their assistant, so I can take your details and get someone to call you back. How can I help?'],
   ['them','Hi, I\'ve got three rented flats in Dartford and I need EICRs on all of them before new tenants move in.'],
   ['ai','No problem, we\'re NICEIC approved and do electrical safety reports regularly. Can I take your name and the best number for you?'],
   ['them','Priya Shah. 07700 900237.'],
@@ -789,10 +819,10 @@ const AUTO=[
  ['callrem','Call reminders','Texts you at 7:30am on the day a call is due, with the number, who to ask for and the script.','2 due on Monday',false],
  ['reply','Reply watch','Watches your inbox. When a lead replies, it moves them to Replied and texts you.','Watching 7 conversations',false],
  ['qchase','Quote chasers','Chases every quote on day 2, 7 and 14, then asks you to phone if there\'s no answer.','Ready for your first quote',true],
- ['phone','Missed-call assistant','Answers when you can\'t, writes up the call in your Calls page and texts you the details.','3 calls answered this week',false],
+ ['phone','Instead of voicemail','Your phone always rings first. Only when you can\'t pick up does your assistant take the call, write it up and text you.','3 calls taken this week',false],
  ['weekly','Weekly summary','Sends your best new jobs and what\'s due, every Monday at 7am.','Next: Monday 7am',false],
  ['expiry','Paperwork reminders','Reminds you a month before insurance, NICEIC or Constructionline renewals run out.','Nothing due in the next 60 days',false]];
-const LOG=[['02:00','Nightly search started on 14 sources'],['02:06','Read 2,316 new planning records, tenders and news items'],['02:09','Kept 19 that match CBD. Threw out 2,297 (too small, too far, refused or wrong trade)'],['02:11','Matched 78–94 Ormside Street to Tailored Living Solutions. Found the Managing Director at Companies House'],['02:12','Scored Blackheath Station car park 97/100. Text alert queued for 7am'],['07:00','Weekly summary email sent to the office'],['07:30','Call reminder texted: Bellway Kent buyer, Northfleet Harbour Village'],['09:14','Intro email sent to Acorn Property Group, signed by you'],['14:14','Missed call answered: site manager, 12 flats in Swanscombe. Callback booked for 8am tomorrow']];
+const LOG=[['02:00','Nightly search started on 14 sources'],['02:06','Read 2,316 new planning records, tenders and news items'],['02:09','Kept 19 that match CBD. Threw out 2,297 (too small, too far, refused or wrong trade)'],['02:11','Matched 78–94 Ormside Street to Tailored Living Solutions. Found the Managing Director at Companies House'],['02:12','Scored Blackheath Station car park 97/100. Text alert queued for 7am'],['07:00','Weekly summary email sent to the office'],['07:30','Call reminder texted: Bellway Kent buyer, Northfleet Harbour Village'],['09:14','Intro email sent to Acorn Property Group, signed by you'],['14:14','Call you couldn\'t get to, taken by your assistant: site manager, 12 flats in Swanscombe. Callback booked for 8am tomorrow']];
 const CI={
  mc:{when:'Today, 2:14pm',who:'Dan Mercer, site manager',co:'Harbourside Build',tel:'07700 900481',id:[['Name','Dan Mercer'],['Role','Site manager, Harbourside Build Ltd'],['Mobile','07700 900481'],['Email','dan.mercer@harbourside-build.co.uk'],['Site address','Kestrel Wharf, Wharf Road, Swanscombe DA10'],['Best time to call','Before 8am or after 4pm']],tag:['New job','ok'],reason:'Wants a price for the full electrical package on 12 new flats in Swanscombe.',facts:[['Job','First and second fix, 12 flats, plus landlord supply and communal lighting'],['Distance','About 2 miles from Greenhithe'],['Price needed by','15 January'],['Starts','March'],['Drawings','Ready. He\'s emailing them to the office']],next:'Callback booked: tomorrow at 8:00am'},
  ll:{when:'Thursday, 11:40am',who:'Priya Shah, landlord',co:'3 rented flats in Dartford',tel:'07700 900237',id:[['Name','Priya Shah'],['Role','Private landlord'],['Mobile','07700 900237'],['Email','priya@shahlettings.co.uk'],['Property address','Flats 1, 2 and 4, 27 Orchard Rise, Dartford DA1'],['Best time to call','Weekday mornings']],tag:['New enquiry','ok'],reason:'Needs electrical safety reports (EICRs) on three rental flats before new tenants move in.',facts:[['Job','3 EICRs, likely some remedial work after'],['Access','Flats 1 and 2 empty. Flat 4 tenanted until the end of the month'],['Needed by','Within 2 weeks']],next:'Provisional visit: next Wednesday morning. Office to confirm the price'},
@@ -838,7 +868,7 @@ function sendEmail(id,step){const p=P.find(x=>x.id===id),c=CT[id]||{};if(!p)retu
 function items(){
  const a=(st.set.crm?visible():[]).map(p=>({id:p.id,name:p.name,sub:org(p)+(CT[p.id]&&CT[p.id].tel?' · '+CT[p.id].tel:''),lead:true}));
  const tracked=P.filter(p=>st.pipe[p.id]&&!a.some(x=>x.id===p.id)).map(p=>({id:p.id,name:p.name,sub:org(p),lead:true}));
- const inb=(st.inbound||[]).map(k=>({id:'in-'+k,name:CI[k].co+': '+CI[k].who,sub:'From a call your assistant answered · '+CI[k].tel+' · '+CI[k].id[4][1],call:k}));
+ const inb=(st.inbound||[]).map(k=>({id:'in-'+k,name:CI[k].co+': '+CI[k].who,sub:'From a call you couldn\'t get to · '+CI[k].tel+' · '+CI[k].id[4][1],call:k}));
  const fe=st.added.map(id=>F.find(f=>f.id===id)).filter(Boolean).map(f=>({id:f.id,name:/^Site of/.test(f.site)?f.what.split(' (')[0]:f.site,sub:f.council+' · planning ref '+f.ref}));
  return [...inb,...a,...tracked,...fe];
 }
@@ -858,7 +888,7 @@ function week(){
  todo.push({t:'Apply to join Bakers of Danbury\'s subcontractor network',s:'Recruiting electrical subcontractors across Kent now.',a:'data-seg-go="tenders"'});
  todo.push({t:'Kings Hall, Herne Bay: £2.0m refurbishment tender',s:'Questions close 15 Jan, tenders close 22 Jan.',a:'data-seg-go="tenders"'});
  $('todo').innerHTML=todo.map((t,i)=>`<li><span class="n ${t.done?'done':''}">${t.done?'✓':i+1}</span><div><b>${esc(t.t)}</b><p>${esc(t.done?'Started. Next step is in your follow-ups.':t.s)}</p></div><button ${t.a}>Open</button></li>`).join('');
- const calls=Object.keys(CI).length;$('weekCalls').innerHTML=`<p style="margin:0 0 12px">${calls} calls answered while you were on site. Each one is written up for you: who rang, why, and what happens next.</p>${Object.entries(CI).map(([k,c])=>`<div class="mini"><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <b>${esc(c.co)}</b><span>${esc(c.when)}</span></div>`).join('')}<button data-go="calls" style="margin-top:12px">Open the call log</button>`;
+ const calls=Object.keys(CI).length;$('weekCalls').innerHTML=`<p style="margin:0 0 12px">${calls} calls came in while you couldn\'t get to the phone. Instead of going to voicemail, each one was taken and written up for you: who rang, why, and what happens next.</p>${Object.entries(CI).map(([k,c])=>`<div class="mini"><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <b>${esc(c.co)}</b><span>${esc(c.when)}</span></div>`).join('')}<button data-go="calls" style="margin-top:12px">Open the call log</button>`;
  $('weekRows').innerHTML=sorted(vis).slice(0,3).map(row).join('');
 }
 
@@ -894,7 +924,7 @@ function follow(){
 // calls log
 function callsView(){
  $('callList').innerHTML=Object.entries(CI).map(([k,c])=>{const added=(st.inbound||[]).includes(k);return `<div class="card call">
-  <div class="chd"><div><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <span class="meta">${esc(c.when)} · answered by your assistant</span><h3>${esc(c.who)} · ${esc(c.co)}</h3></div><a class="tel" href="tel:${c.tel.replace(/\s/g,'')}">${esc(c.tel)}</a></div>
+  <div class="chd"><div><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <span class="meta">${esc(c.when)} · you couldn\'t pick up, so your assistant took it</span><h3>${esc(c.who)} · ${esc(c.co)}</h3></div><a class="tel" href="tel:${c.tel.replace(/\s/g,'')}">${esc(c.tel)}</a></div>
   <p class="reason">${esc(c.reason)}</p>
   <div class="idbox"><span class="flabel">Details taken by your assistant</span><dl>${c.id.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${a==='Mobile'?`<a href="tel:${b.replace(/\s/g,'')}">${esc(b)}</a>`:a==='Email'&&b.includes('@')?`<a href="mailto:${esc(b)}">${esc(b)}</a>`:esc(b)}</dd></div>`).join('')}</dl></div>
   <span class="flabel">About the job</span>
@@ -907,23 +937,121 @@ function stopPlay(){clearTimeout(playT);playT=null}
 function playCall(k){stopPlay();const box=$('cv-'+k),m=CALLS[k].m;box.hidden=false;box.innerHTML='';let i=0;const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const stepf=()=>{if(i<m.length){box.insertAdjacentHTML('beforeend',`<div class="msg ${m[i][0]}"><small>${m[i][0]==='ai'?'Your assistant':'Caller'}</small>${esc(m[i][1])}</div>`);i++;playT=setTimeout(stepf,fast?0:Math.min(2400,600+m[i-1][1].length*20))}};stepf()}
 
-// quotes
-const QT={flat:['Flats or studios','per unit'],plot:['New-build houses','per house'],cat:['Office or shop fit-out','per m²'],ref:['Commercial refurb','per m²']};
+// ---------- Quotes: itemised build-up ----------
+// Each item: [id, description, unit, labour hours per item, materials £ per item (trade cost), quantity per dwelling / per m² / per job]
+const TPL={
+ flat:{name:'New-build flats',unitWord:'flats',howMany:'How many flats?',mode:'unit',vat:'zero',defQty:12,prelims:5,items:[
+  ['dsock','Double socket outlets, first and second fix','nr',0.6,14,12],
+  ['light','Lighting points with builder-standard fittings','nr',0.5,20,10],
+  ['sw','Light switches','nr',0.3,8,8],
+  ['fcu','Fused spurs (boiler, extractor, towel rail)','nr',0.5,16,3],
+  ['cook','Cooker or hob circuit with outlet','nr',1.5,45,1],
+  ['alarm','Mains smoke and heat alarms, interlinked','nr',0.5,28,3],
+  ['fan','Extract fans, wired and commissioned','nr',1.0,45,2],
+  ['data','TV and data outlets','nr',0.4,12,3],
+  ['cu','Consumer unit, RCBO board with surge protection','nr',3.0,380,1],
+  ['door','Door entry handset','nr',1.0,85,1],
+  ['test','Testing, inspection and certificate (EIC)','nr',2.5,0,1]]},
+ house:{name:'New-build houses',unitWord:'houses',howMany:'How many houses?',mode:'unit',vat:'zero',defQty:45,prelims:5,items:[
+  ['dsock','Double socket outlets, first and second fix','nr',0.6,14,20],
+  ['light','Lighting points with builder-standard fittings','nr',0.5,20,16],
+  ['sw','Light switches','nr',0.3,8,14],
+  ['fcu','Fused spurs (boiler, extractor, towel rail)','nr',0.5,16,4],
+  ['cook','Cooker or hob circuit with outlet','nr',1.5,45,1],
+  ['alarm','Mains smoke and heat alarms, interlinked','nr',0.5,28,4],
+  ['fan','Extract fans, wired and commissioned','nr',1.0,45,3],
+  ['data','TV and data outlets','nr',0.4,12,5],
+  ['ext','External lights','nr',0.75,35,2],
+  ['ev','EV charge point, 7kW (Part S)','nr',3.0,450,1],
+  ['cu','Consumer unit, RCBO board with surge protection','nr',3.0,380,1],
+  ['test','Testing, inspection and certificate (EIC)','nr',3.5,0,1]]},
+ office:{name:'Office or shop fit-out',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:500,prelims:7,items:[
+  ['cont','Containment: trunking and tray','m²',0.05,3,1],
+  ['lgt','LED lighting and lighting controls','m²',0.08,9,1],
+  ['em','Emergency lighting','m²',0.015,2.5,1],
+  ['pwr','Small power: sockets and floor boxes','m²',0.07,6,1],
+  ['dat','Data outlets and containment (cabling by others)','m²',0.03,2,1],
+  ['fa','Fire alarm alterations','m²',0.02,2.5,1],
+  ['db','Distribution board, 3-phase, with sub-mains','job',12,1800,1],
+  ['tst','Testing, inspection and certification','m²',0.012,0,1]]},
+ rewire:{name:'Commercial rewire',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:300,prelims:8,items:[
+  ['strip','Strip out and make safe existing installation','m²',0.04,0.5,1],
+  ['cont','Containment: trunking and tray','m²',0.05,3,1],
+  ['lgt','LED lighting and lighting controls','m²',0.08,9,1],
+  ['em','Emergency lighting','m²',0.015,2.5,1],
+  ['pwr','Small power: sockets','m²',0.07,6,1],
+  ['fa','Fire alarm alterations','m²',0.02,2.5,1],
+  ['db','Distribution board, 3-phase, with sub-mains','job',12,1800,1],
+  ['tst','Testing, inspection and certification','m²',0.012,0,1]]},
+ eicr:{name:'Landlord safety checks (EICR)',unitWord:'properties',howMany:'',mode:'direct',vat:'standard',defQty:0,prelims:0,items:[
+  ['e1','EICR, 1-bed flat','nr',3.5,5,0],
+  ['e2','EICR, 2-bed flat','nr',4,5,3],
+  ['e3','EICR, 3-bed house','nr',5,5,0]]}};
+const VATT={zero:'New homes for a builder or developer: 0% (zero-rated)',reverse:'Work for a VAT-registered contractor: reverse charge',standard:'Direct to a landlord, homeowner or end user: 20%'};
+const r2=n=>Math.round(n*100+Number.EPSILON*100)/100;
+const g2=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function qState(){st.quote=st.quote&&st.quote.v===2?st.quote:{v:2,qt:'flat',qty:{},per:{},rate:40,op:15,pre:{},vat:{},extra:0,extraDesc:'',ref:Math.floor(100+Math.random()*900)};return st.quote}
 function qOptions(){const it=items();$('qFor').innerHTML=it.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
-function quoteCalc(){
- const v=i=>+$(i).value||0,q=v('qQty'),r=v('qRate'),base=q*r,test=base*v('qTest')/100,pre=base*v('qPre')/100,sub=base+test+pre,mar=sub*v('qMar')/100,tot=sub+mar;
+function qCustomer(id){const p=P.find(x=>x.id===id),c=CT[id]||{};
+ if(p){const who=named(id);return {org:org(p),who:who||'',email:c.email||'',kind:p.open?'developer':'contractor'}}
+ if(id&&id.startsWith('in-')){const k=id.slice(3),x=CI[k],g=l=>(x.id.find(r=>r[0]===l)||[])[1]||'',ad=x.id.find(r=>/address/i.test(r[0]));return {org:k==='mc'?'Harbourside Build Ltd':g('Name'),who:k==='mc'?g('Name'):'',email:g('Email').includes('@')?g('Email'):'',addr:ad?ad[1]:'',kind:k==='mc'?'contractor':'end user'}}
+ const f=F.find(x=>x.id===id);return {org:f?f.council+' site '+f.ref:'',who:'',email:'',kind:'developer'}}
+function qRender(){
+ const s=qState(),T=TPL[qt],nUnits=T.mode==='direct'?1:(+(s.qty[qt]??T.defQty)||0);
  document.querySelectorAll('[data-qt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qt===qt));
- $('qUnit').textContent={flat:'How many flats or studios?',plot:'How many houses?',cat:'How many square metres?',ref:'How many square metres?'}[qt];
- $('qTotal').textContent=gbp(tot);
- $('qTable').innerHTML=[[`Installation: ${q.toLocaleString('en-GB')} × ${gbp(r)}`,base],['Testing, certification and handover',test],['Prelims (site setup, access, waste)',pre],['Overheads and margin',mar]].map(([l,x])=>`<tr><td>${l}</td><td>${gbp(x)}</td></tr>`).join('');
- st.quote={qt,qQty:$('qQty').value,qRate:$('qRate').value,qTest:$('qTest').value,qPre:$('qPre').value,qMar:$('qMar').value,qFor:$('qFor').value};
+ $('qHowWrap').style.display=T.mode==='direct'?'none':'';$('qUnit').textContent=T.howMany;$('qQty').value=nUnits;
+ const per=s.per[qt]||{};
+ $('qItems').innerHTML=T.items.map(([id,d,u,h,m,q])=>{const v=per[id]??q;return `<label class="qi"><span>${esc(d)}${T.mode==='unit'?' <small>per '+esc(T.unitWord.replace(/s$/,''))+'</small>':T.mode==='direct'?' <small>number of properties</small>':u==='job'?' <small>for the whole job</small>':''}</span><input type="number" min="0" step="1" data-per="${id}" value="${v}" aria-label="${esc(d)}"></label>`}).join('');
+ $('qItemsWrap').hidden=T.mode==='area';
+ $('qRate').value=s.rate;$('qOP').value=s.op;$('qPre').value=s.pre[qt]??T.prelims;
+ $('qVat').value=s.vat[qt]||T.vat;$('qExtra').value=s.extra||'';$('qExtraDesc').value=s.extraDesc||'';
+ qCalc()}
+function qCalc(){
+ const s=qState(),T=TPL[qt],rate=+$('qRate').value||0,op=(+$('qOP').value||0)/100,pre=(+$('qPre').value||0)/100,vat=$('qVat').value,extra=+$('qExtra').value||0,ed=$('qExtraDesc').value.trim();
+ const nUnits=T.mode==='direct'?1:(+$('qQty').value||0);
+ s.rate=rate;s.op=op*100;s.pre[qt]=pre*100;s.vat[qt]=vat;s.extra=extra;s.extraDesc=ed;s.qt=qt;if(T.mode!=='direct')s.qty[qt]=nUnits;
+ const per=s.per[qt]=s.per[qt]||{};document.querySelectorAll('[data-per]').forEach(i=>per[i.dataset.per]=+i.value||0);
+ let lines=[],matCost=0;
+ T.items.forEach(([id,d,u,h,m,q])=>{const pq=per[id]??q;let qty;
+  if(T.mode==='unit')qty=pq*nUnits;else if(T.mode==='area')qty=u==='job'?1:nUnits;else qty=pq;
+  if(!qty)return;const unitRate=r2((h*rate+m)*(1+op));const tot=r2(qty*unitRate);matCost+=qty*m;lines.push([d,qty,u,unitRate,tot])});
+ const items_=r2(lines.reduce((a,l)=>a+l[4],0)),prel=r2(items_*pre),ex=r2(extra),net=r2(items_+prel+ex);
+ const vatAmt=r2(net*0.2),payable=vat==='standard'?r2(net+vatAmt):net,labour=r2(net-matCost);
+ const c=qCustomer($('qFor').value),d=new Date(),dd=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const it=items().find(x=>x.id===$('qFor').value);
+ const dayRate=r2(rate*8*(1+op));
+ const qty=n=>Number.isInteger(n)?n.toLocaleString('en-GB'):n.toLocaleString('en-GB',{maximumFractionDigits:2});
+ $('qDoc').innerHTML=`<div class="qh"><div><b class="qco">CBD Electrics Ltd</b><span>NICEIC Approved Contractor · ECA member</span><span>Greenhithe, Kent · Company no. 12331315</span><span>${/^Add /.test(st.set.phone)?'':esc(st.set.phone)+' · '}${esc(st.set.to)}</span></div><div class="qmeta"><b>Quotation</b><span>Ref: CBD-Q${s.ref}</span><span>Date: ${dd}</span><span>Valid for 30 days</span></div></div>
+ <div class="qto"><div><span class="flabel">For</span><b>${esc(c.org)}</b>${c.who?`<span>For the attention of ${esc(c.who)}</span>`:''}${c.addr?`<span>${esc(c.addr)}</span>`:''}</div><div><span class="flabel">Project</span><b>${esc(it?(it.call?CI[it.call].co:it.name):'')}</b><span>${esc(T.name)}${T.mode==='direct'?'':': '+qty(nUnits)+' '+esc(T.unitWord)}</span></div></div>
+ <div class="scroll"><table class="qt"><thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
+ ${lines.map(([d,q,u,r,t])=>`<tr><td>${esc(d)}</td><td>${qty(q)}</td><td>${u}</td><td>${g2(r)}</td><td>${g2(t)}</td></tr>`).join('')}
+ ${prel?`<tr><td>Preliminaries: site set-up, access equipment, waste removal, travel</td><td>1</td><td>item</td><td>${g2(prel)}</td><td>${g2(prel)}</td></tr>`:''}
+ ${ex?`<tr><td>${esc(ed||'Provisional sum')}</td><td>1</td><td>sum</td><td>${g2(ex)}</td><td>${g2(ex)}</td></tr>`:''}
+ </tbody></table></div>
+ <div class="qsum"><div><span>Total excluding VAT</span><b>${g2(net)}</b></div>
+ ${vat==='standard'?`<div><span>VAT at 20%</span><b>${g2(vatAmt)}</b></div><div class="qgt"><span>Total including VAT</span><b>${g2(payable)}</b></div>`:
+   vat==='reverse'?`<div><span>VAT</span><b>Reverse charge</b></div><div class="qgt"><span>Total payable</span><b>${g2(payable)}</b></div><p class="qnote">Reverse charge: VAT Act 1994 Section 55A applies. Customer to account to HMRC for VAT at 20%: ${g2(vatAmt)}.</p>`:
+   `<div><span>VAT at 0%</span><b>${g2(0)}</b></div><div class="qgt"><span>Total payable</span><b>${g2(payable)}</b></div><p class="qnote">Zero-rated: construction of new dwellings (VAT Notice 708). No reverse charge applies.</p>`}
+ ${vat==='standard'?'':`<p class="qnote">Labour element for CIS purposes: ${g2(labour)}. Materials at cost: ${g2(r2(matCost))}.</p>`}</div>
+ ${T.mode==='direct'?`<div class="qterms"><div><b>Included</b><ul><li>Inspection and testing to BS 7671 (18th Edition)</li><li>An Electrical Installation Condition Report for each property, emailed to you</li><li>A clear list of anything that needs fixing, with a fixed price</li></ul></div>
+ <div><b>Not included</b><ul><li>Any repair work found during the inspection, quoted separately before we start</li><li>Lifting fixed floor coverings or moving heavy furniture</li></ul></div>
+ <div><b>Terms</b><ul><li>Payment within 14 days of the reports being issued</li><li>Access to each property arranged by you</li><li>Reports are usually ready within 3 working days</li></ul></div></div>`:
+ `<div class="qterms"><div><b>Included</b><ul><li>Supply and installation of everything listed, to BS 7671 (18th Edition)</li><li>Testing, inspection and Electrical Installation Certificates</li>${T.mode==='unit'?'<li>Builder-standard white accessories and fittings</li>':''}</ul></div>
+ <div><b>Not included</b><ul><li>Builder's work: holes, chases, making good and fire stopping</li><li>Incoming supply, meters and any DNO charges</li><li>Data cabling and network equipment unless listed</li><li>Out-of-hours working, and work affected by asbestos</li></ul></div>
+ <div><b>Terms</b><ul><li>Applications for payment monthly, payment within 30 days</li><li>Retention as per the subcontract, usually 3–5%, half released at practical completion</li><li>Variations at an agreed price, or ${g2(dayRate)} per operative day</li><li>Prices based on the drawings and information supplied</li></ul></div></div>`}
+ <p class="qsign">Prepared by ${esc(st.set.name.replace(/^The /,'the '))}</p>`;
+ $('qTotal').textContent=g2(payable);$('qTotalLbl').textContent=vat==='standard'?'Total including VAT':'Total payable';
+ $('qPerUnit').textContent=T.mode==='direct'||!nUnits?'':`${g2(r2(net/nUnits))} per ${T.unitWord==='m²'?'m²':T.unitWord.replace(/s$/,'')}, excluding VAT`;
  const qs=st.quotes||[];
- $('qList').innerHTML=qs.length?qs.map(x=>`<div class="qrow"><div><b>${esc(x.name)}</b><span>${esc(x.date)} · ${gbp(x.total)}</span></div><i class="pill ${x.won?'ok':''}">${x.won?'Won':'Chaser due '+esc(x.chase)}</i></div>`).join(''):'<p class="meta" style="margin:0">No quotes sent yet. Your first one will show here with its chaser dates.</p>';
- return tot}
-function sendQuote(){const id=$('qFor').value,it=items().find(x=>x.id===id),tot=quoteCalc();if(!it)return;
- st.quotes=st.quotes||[];st.quotes.unshift({id,name:it.name,total:tot,date:now(),chase:addDays(2)});
- setStage(id,3);log(id,`Quote sent: ${gbp(tot)}`);store();quoteCalc();
- const c=CT[id]||{};toast(`Quote sent${c.email?' to '+c.email:''}. Chasers set for day 2, 7 and 14.`)}
+ $('qList').innerHTML=qs.length?qs.map(x=>`<div class="qrow"><div><b>${esc(x.name)}</b><span>${esc(x.date)} · ${g2(x.total)} · ref CBD-Q${esc(x.ref||'')}</span></div><i class="pill ${x.won?'ok':''}">${x.won?'Won':'Chaser due '+esc(x.chase)}</i></div>`).join(''):'<p class="meta" style="margin:0">No quotes sent yet. Your first one will show here with its chaser dates.</p>';
+ return {net,payable,c}}
+function quoteCalc(){return qCalc().payable}
+function sendQuote(){const id=$('qFor').value,it=items().find(x=>x.id===id);if(!it)return;const {net,payable,c}=qCalc(),s=qState();
+ st.quotes=st.quotes||[];st.quotes.unshift({id,name:it.name,total:payable,date:now(),chase:addDays(2),ref:s.ref});s.ref++;
+ setStage(id,3);log(id,`Quote CBD-Q${s.ref-1} sent: ${g2(payable)}`);store();qCalc();
+ toast(`Quote sent${c.email?' to '+c.email:''}. Chasers set for day 2, 7 and 14.`)}
+function quoteText(){const t=$('qDoc').innerText;return t}
 
 // dialler
 function openDial(num,name,id){dialCtx={num,name,id};$('dlName').textContent=name||'New call';$('dlNum').value=num||'';$('dlPad').hidden=false;$('dlLive').hidden=true;$('dlAfter').hidden=true;
@@ -945,7 +1073,7 @@ function badges(){const due=items().filter(i=>{const s=pp(i.id).s;return s>0&&s<
  document.querySelectorAll('[data-bd=follow]').forEach(b=>b.textContent=due||'');
  document.querySelectorAll('[data-bd=find]').forEach(b=>b.textContent=visible().length);
  document.querySelectorAll('[data-bd=calls]').forEach(b=>b.textContent=Object.keys(CI).length)}
-function refresh(){badges();if(view==='week')week();if(view==='find')find();if(view==='follow')follow();if(view==='auto')autoView();if(view==='calls')callsView();if(view==='quotes'){qOptions();if(st.quote&&st.quote.qFor)$('qFor').value=st.quote.qFor;quoteCalc()}if(cur&&$('det').open)openLead(cur.id,true)}
+function refresh(){badges();if(view==='week')week();if(view==='find')find();if(view==='follow')follow();if(view==='auto')autoView();if(view==='calls')callsView();if(view==='quotes'){const keep=$('qFor').value;qOptions();if(keep&&[...$('qFor').options].some(o=>o.value===keep))$('qFor').value=keep;qRender()}if(cur&&$('det').open)openLead(cur.id,true)}
 function render(){refresh();mail()}
 function go(v){view=v;document.querySelectorAll('.nv').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
@@ -986,8 +1114,8 @@ function flow(){$('flow').innerHTML=[
  ['gauge','Score','Each job gets a score out of 100 for timing, fit, distance, contact found and size, so the best ones are always first.'],
  ['inbox','Deliver','The best jobs land in your inbox and on This week. Anything scoring 90 or more is texted to you straight away.'],
  ['repeat','Follow up','Every lead gets a 12-day plan: 3 emails sent from your address and 2 calls with scripts. Replies stop it automatically.'],
- ['calls','Answer every call','When you can\'t pick up, your assistant answers, writes the call up and texts you. Emergencies go to the on-call mobile.'],
- ['quotes','Quote and chase','Price from your saved rates in a minute. Every quote is chased on day 2, 7 and 14 until you hear back.'],
+ ['calls','No more voicemail','Your phone always rings first. Only if you can\'t pick up does your assistant answer instead of voicemail, take the details and text you. Emergencies go to the on-call mobile.'],
+ ['quotes','Quote and chase','An itemised quote from your own rates, with exclusions, terms and the right VAT wording. Chased on day 2, 7 and 14.'],
  ['pack','Get approved','It tracks what each contractor needs and keeps your paperwork ready, so you\'re on their list before the work goes out.']
 ].map(([ic,h,t],i)=>`<li><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg></span><div><i>Step ${i+1}</i><b>${h}</b><span>${t}</span></div></li>`).join('')}
 
@@ -995,7 +1123,7 @@ function boot(d){
  load(d);scoreAll();st.act=st.act||{};st.quotes=st.quotes||[];
  if(!st.set.to||/example$/.test(st.set.to))st.set.to='office@cbdelectrics.co.uk';
  $('side').innerHTML=navHTML();$('drawerNav').innerHTML=navHTML();
- const q=st.quote||{};if(q.qt)qt=q.qt;['qQty','qRate','qTest','qPre','qMar'].forEach(i=>{if(q[i]!=null)$(i).value=q[i]});
+ const q=qState();if(TPL[q.qt])qt=q.qt;
  RF.forEach(i=>{if(st.roi[i]!=null)$(i).value=st.roi[i]});
  settingsUI();flow();roi();ready();
  $('mcList').innerHTML=MC.map(x=>`<div class="mcr"><b>${esc(x.n)}</b> <span class="note">· ${esc(x.in)}</span><p>${esc(x.ask)}</p>${MCT[x.n]?`<p><b>${esc(MCT[x.n])}</b></p>`:''}<a href="${x.src}" target="_blank" rel="noopener" style="font-size:14px">How to join their approved list</a></div>`).join('');
@@ -1013,7 +1141,7 @@ document.addEventListener('click',e=>{
  if(D.chase){log(D.chase,'Quote chaser sent');store();toast('Chaser sent. The next one is scheduled.');return}
  if(D.done){advance(D.done);if(D.done.startsWith('in-')||!P.some(p=>p.id===D.done))log(D.done,'Marked done');store();return}
  if(D.stage){setStage(D.stage,+D.to);log(D.stage,'They replied');store();toast('Moved to Replied. Next step: send the quote.');return}
- if(D.quote){if($('det').open)$('det').close();go('quotes');qOptions();$('qFor').value=D.quote;const p=P.find(x=>x.id===D.quote);if(p){qt=/retrofit|refurb/i.test(p.type)?'ref':/office|industrial/i.test(p.type)?'cat':/co-living/i.test(p.type)?'flat':'plot';$('qRate').value=T[qt].r}quoteCalc();return}
+ if(D.quote){if($('det').open)$('det').close();go('quotes');qOptions();$('qFor').value=D.quote;const p=P.find(x=>x.id===D.quote);if(p)qt=/retrofit|refurb/i.test(p.type)?'rewire':/office|industrial|fit/i.test(p.type)&&!/resi|flat|home|house/i.test(p.type)?'office':/flat|co-living|apartment|studio/i.test(p.type)?'flat':'house';else if(D.quote==='in-ll')qt='eicr';else if(D.quote==='in-mc')qt='flat';qRender();save();snap();return}
  if(D.piGo!=null){pi=+D.piGo;planText();$('planCard').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(D.pi!=null&&t.classList.contains('pstep')){pi=+D.pi;planText();return}
  if(D.note){const v=$('noteIn').value.trim();if(v){log(D.note,'Note: '+v);store()}return}
@@ -1021,7 +1149,7 @@ document.addEventListener('click',e=>{
  if(D.add){st.added.push(D.add);store();return}
  if(D.inb){st.inbound=st.inbound||[];if(!st.inbound.includes(D.inb)){st.inbound.push(D.inb);st.pipe['in-'+D.inb]={s:2,k:5,d:addDays(1)}}store();toast('Added to your follow-ups.');return}
  if(D.play){playCall(D.play);return}
- if(D.qt){qt=D.qt;$('qRate').value=T[qt].r;quoteCalc();save();snap();return}
+ if(D.qt){qt=D.qt;qRender();save();snap();return}
  if(D.key){$('dlNum').value+=D.key;return}
  if(D.out){document.querySelectorAll('[data-out]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
 });
@@ -1034,10 +1162,11 @@ $('areaSel').addEventListener('change',e=>{area=e.target.value;find()});
 $('sortSel').addEventListener('change',e=>{sort=e.target.value;find()});
 $('fToggle').addEventListener('click',()=>{showOut=!showOut;find()});
 $('pReset').addEventListener('click',()=>{st.pipe={};st.added=[];st.inbound=[];st.auto={};st.act={};st.quotes=[];store();toast('Demo reset.')});
-['qQty','qRate','qTest','qPre','qMar','qFor'].forEach(i=>$(i).addEventListener('input',()=>{quoteCalc();save();snap()}));
-$('qFor').addEventListener('change',()=>{quoteCalc();save();snap()});
+$('v-quotes').addEventListener('input',e=>{if(e.target.closest('.qform')){qCalc();save();snap()}});
+$('qFor').addEventListener('change',()=>{qCalc();save();snap()});
 $('qSend').addEventListener('click',sendQuote);
-$('qCopy').addEventListener('click',()=>{quoteCalc();const it=items().find(x=>x.id===$('qFor').value);const rows=[...$('qTable').rows].map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('\n');copy(`CBD Electrics: electrical quote\nFor: ${it?it.name:''}\n\n${rows}\nTotal (excluding VAT): ${$('qTotal').textContent}\n\nValid for 30 days.`,$('qMsg'))});
+$('qCopy').addEventListener('click',()=>{qCalc();copy($('qDoc').innerText,$('qMsg'))});
+$('qPrint').addEventListener('click',()=>{qCalc();document.body.classList.add('printq');window.print();setTimeout(()=>document.body.classList.remove('printq'),500)});
 RF.forEach(i=>$(i).addEventListener('input',()=>{roi();save();snap()}));
 $('v-pack').addEventListener('change',e=>{const k=e.target.dataset.ready;if(!k)return;st.ready=e.target.checked?[...new Set([...st.ready,k])]:st.ready.filter(x=>x!==k);ready();save();snap()});
 $('v-auto').addEventListener('change',e=>{st.auto=st.auto||{};const k=e.target.dataset.aon||e.target.dataset.amode;if(!k)return;const a=Object.assign({on:true,mode:'ask'},st.auto[k]);if(e.target.dataset.aon)a.on=e.target.checked;else a.mode=e.target.value;st.auto[k]=a;save();snap();autoView()});
