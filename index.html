@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Radar for CBD Electrics</title>
+<meta name="claude:search" content="A demo lead finder and office assistant for an electrical subcontractor in Kent and London. It shows this week's jobs to chase, new construction projects with the decision-maker's details, tenders, council planning applications, follow-ups, a voice agent for missed calls, a quote builder and an approved-list paperwork checklist. Clean white app with a left menu and purple accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#111115);--card:light-dark(#fff,#1b1b21);--ink:light-dark(#16161d,#ededf2);--mute:light-dark(#62626e,#a2a2b0);--line:light-dark(#e4e4ea,#2b2b34);--p:light-dark(#5b2bd6,#a98bff);--pf:light-dark(#5b2bd6,#6a3df0);--pbg:light-dark(#f1ecff,#272040);--ok:light-dark(#0c7a4a,#4fd19a);--okbg:light-dark(#e4f6ec,#15322a);--warn:light-dark(#985a00,#f3b54a);--warnbg:light-dark(#fff3dc,#36290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+a{color:var(--p)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card)}
+.pri{background:var(--pf);border-color:var(--pf);color:#fff;font-weight:500}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;padding:12px 20px;max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.mark{width:36px;height:36px;border-radius:9px;background:var(--pf);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--mute)}
+.by{font-size:13px;color:var(--mute)}
+#menuBtn{display:none}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1400px;margin:0 auto;background:linear-gradient(90deg,var(--card) 0 248px,var(--line) 248px 249px,transparent 249px)}
+#side{position:sticky;top:61px;align-self:start;height:calc(100vh - 61px);overflow:auto;padding:20px 12px;border-inline-end:1px solid var(--line);background:var(--card)}
+.nv{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;min-height:48px;padding:0 12px;border-radius:10px;font-size:16px;text-align:start;color:var(--ink)}
+.nv svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
+.nv span{flex:1}
+.nv:hover{background:var(--bg)}
+.nv[aria-current=page]{background:var(--pbg);color:var(--p);font-weight:600}
+.nv[aria-current=page] svg{color:var(--p)}
+.bd{font-size:13px;font-weight:600;background:var(--pf);color:#fff;border-radius:99px;padding:1px 8px}
+.bd:empty{display:none}
+#side hr,#drawer hr{border:0;border-top:1px solid var(--line);margin:12px 8px}
+.side-foot{font-size:13px;color:var(--mute);padding:16px 12px 0}
+main{padding:28px 28px 64px;min-height:calc(100vh - 61px)}
+.view{max-width:1080px}
+.view[hidden]{display:none}
+@media(max-width:960px){.shell{grid-template-columns:minmax(0,1fr);background:none}#side{display:none}#menuBtn{display:inline-flex;align-items:center;gap:8px}.by{display:none}main{padding:20px 16px 56px}}
+#drawer{border:0;padding:0;margin:0;inset:0 auto 0 0;max-width:100%;height:100%;max-height:none;width:min(320px,88vw);background:var(--card);color:var(--ink)}
+#drawer::backdrop{background:rgba(10,10,20,.45)}
+#drawer .dhd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+#drawerNav{padding:12px}
+</style>
+<header class="top"><div class="in">
+  <div class="brand"><div class="mark" aria-hidden="true">CBD</div><div><b>CBD Electrics</b><span>Project Radar</span></div></div>
+  <span class="by">Built by Whetora AI Systems · Demo</span>
+  <button id="menuBtn" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div></header>
+<dialog id="drawer"><div class="dhd"><b>Menu</b><button id="drawerClose">Close</button></div><nav id="drawerNav" aria-label="Main"></nav></dialog>
+
+<div class="shell">
+<nav id="side" aria-label="Main"></nav>
+<main>
+
+<style>
+.ph{margin-bottom:22px}
+.ph h1{font-size:clamp(28px,3.6vw,38px)}
+.ph p{margin:6px 0 0;color:var(--mute);font-size:17px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card>h2{font-size:20px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.tile span{color:var(--mute);font-size:14px}
+.two-col{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.two-col{grid-template-columns:minmax(0,1fr)}}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0;padding-top:0}
+.todo .n{width:32px;height:32px;border-radius:50%;background:var(--pbg);color:var(--p);display:grid;place-items:center;font-weight:600;font-size:15px}
+.todo .n.done{background:var(--okbg);color:var(--ok)}
+.todo p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:560px){.todo li{grid-template-columns:32px minmax(0,1fr)}.todo li button{grid-column:2;justify-self:start}}
+.sec{margin:28px 0 12px;font-size:20px}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.pill{display:inline-block;font-style:normal;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--pbg);color:var(--p);font-weight:500}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.grey{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+</style>
+<style>
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.status span:not(.dot){color:var(--mute);flex:1;min-width:220px}
+.status button{min-height:40px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(12,122,74,.5);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(12,122,74,0)}100%{box-shadow:0 0 0 0 rgba(12,122,74,0)}}
+.sbars{display:grid;gap:10px}
+.sbar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:15px}
+.sbar b{text-align:end;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--p);border-radius:99px}
+@media(max-width:520px){.sbar{grid-template-columns:minmax(0,1fr) 52px}.sbar .track{grid-column:1/-1;grid-row:2}}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-inline-start:2px solid var(--line);display:grid;gap:12px}
+.tl li{position:relative;display:grid;gap:2px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.tl li b{font-size:13px;color:var(--mute);font-weight:600}
+.tl li.now::before{background:var(--pf);border-color:var(--pf)}
+.tl li.now b{color:var(--p)}
+.tl li.nx{color:var(--mute)}
+</style>
+<section class="view" id="v-week">
+  <div class="ph"><h1 id="hello">Good morning. Here's your week.</h1><p>The Radar has checked planning, tenders and contractor news across Kent and London. Start with the list below.</p></div>
+  <div class="status" id="weekStatus"></div>
+  <div class="tiles" id="weekTiles"></div>
+  <div class="two-col">
+    <div class="card"><h2>Do these today</h2><ol class="todo" id="todo"></ol></div>
+    <div class="card"><h2>Calls answered for you</h2><div id="weekCalls"></div><p class="note">Example calls for the demo.</p></div>
+  </div>
+  <h2 class="sec">Best new projects</h2>
+  <div class="rows" id="weekRows"></div>
+  <p class="note">Projects are real, from public news and planning reports up to 17 Dec 2026. Fit scores and electrical values are example output.</p>
+</section>
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:18px}
+.seg button{border:0;background:none;min-height:48px;font-size:15px;line-height:1.25;padding:6px 10px}
+.seg button[aria-pressed=true]{background:var(--pbg);color:var(--p);font-weight:600}
+@media(max-width:560px){.seg{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{font-size:14px;color:var(--mute)}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.rows{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto 20px;gap:14px;align-items:center;width:100%;text-align:start;padding:14px 16px;border-radius:14px;min-height:0;background:var(--card)}
+.lrow:hover{border-color:var(--p)}
+.scr{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:conic-gradient(var(--p) calc(var(--s)*1%),var(--line) 0);position:relative}
+.scr::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.scr i{position:relative;font-style:normal}
+.lt b{display:block;font-size:17px;font-weight:600}
+.lt>span{display:block;color:var(--mute);font-size:14px;margin:2px 0 6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.lv{text-align:end;font-weight:600;font-size:15px;color:var(--p)}
+.lv small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.chev{color:var(--mute);font-size:22px}
+@media(max-width:620px){.lrow{grid-template-columns:48px minmax(0,1fr)}.lv{grid-column:2;text-align:start}.chev{display:none}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.opp h3{font-size:18px;margin:8px 0 4px}
+.opp p{margin:0 0 8px;font-size:15px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+.fc{display:grid;gap:6px}
+.fc .ref{font-weight:600}
+.fc .sig{color:var(--p);font-size:14px}
+.fc.out{opacity:.6}
+</style>
+<section class="view" id="v-find" hidden>
+  <div class="ph"><h1>Find work</h1><p>Everything the Radar found for CBD, sorted so the best jobs are at the top.</p></div>
+  <div class="seg" id="seg" role="group" aria-label="Type of work">
+    <button data-seg="projects" aria-pressed="true">New projects</button>
+    <button data-seg="tenders" aria-pressed="false">Tenders and openings</button>
+    <button data-seg="council" aria-pressed="false">Council applications</button>
+  </div>
+  <div id="segProjects">
+    <div class="bar"><label for="areaSel">Area</label><select id="areaSel"><option value="all">All areas</option><option>Kent</option><option>SE London</option><option>Central London</option></select>
+      <label for="sortSel">Sort</label><select id="sortSel"><option value="score">Best fit first</option><option value="dist">Nearest first</option><option value="new">Newest first</option></select></div>
+    <p class="note" id="hiddenNote" style="margin:0 0 12px"></p>
+    <div class="rows" id="projRows"></div>
+    <p class="note">Projects and contact details are real and public, checked 20 Dec 2026. Fit scores, notes and electrical values are example output.</p>
+  </div>
+  <div id="segTenders" hidden>
+    <p style="margin:0 0 14px;max-width:70ch">Three more ways in: tenders open now, big contracts just awarded where the winners need local electricians, and contractors recruiting subcontractors.</p>
+    <div class="grid2" id="oppList"></div>
+    <p class="note">Taken from public notices and the companies' own pages, checked 20 Dec 2026. Always check the deadline on the notice.</p>
+  </div>
+  <div id="segCouncil" hidden>
+    <div class="bar"><p style="margin:0;max-width:62ch;flex:1">Read from council planning registers every night. Most applications are loft conversions and fences, so the Radar only keeps ones that mean real electrical work.</p><button id="fToggle" aria-pressed="false">Show what was filtered out</button></div>
+    <div class="grid2" id="feed"></div>
+    <p class="note">Real applications from public planning registers, checked 19 Dec 2026. "Why it matters" lines are example output.</p>
+  </div>
+</section>
+
+<style>
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.stages div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stages b{display:block;font-size:24px;font-weight:600}
+.stages span{font-size:13px;color:var(--mute)}
+@media(max-width:620px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fu b{font-size:16px}
+.fu .sub{color:var(--mute);font-size:14px}
+.fu .nx{font-size:15px;margin-top:4px}
+.fu .nx strong{color:var(--p)}
+.fu .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media(max-width:620px){.fu{grid-template-columns:minmax(0,1fr)}.fu .btns{justify-content:flex-start}}
+</style>
+<section class="view" id="v-follow" hidden>
+  <div class="ph"><h1>Follow-ups</h1><p>Every lead, and exactly what to do next. Press <b>Done</b> when you've done it and the next step is scheduled for you.</p></div>
+  <div class="stages" id="stages"></div>
+  <div class="rows" id="fuList"></div>
+  <p class="note">In the live version, replies are picked up from CBD's inbox and leads move on their own. <button id="pReset" style="min-height:36px;margin-inline-start:6px">Reset demo</button></p>
+</section>
+
+<style>
+.auto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.auto p{margin:2px 0 6px;font-size:15px;color:var(--mute)}
+.astat{font-size:13px;color:var(--ok);font-weight:600}
+.auto.off{opacity:.6}.auto.off .astat{color:var(--mute)}
+.actl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600}
+.sw input{appearance:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked{background:var(--pf)}.sw input:checked::after{transform:translateX(18px)}
+@media(max-width:620px){.auto{grid-template-columns:minmax(0,1fr)}.actl{justify-content:flex-start}}
+.src{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.src li span{grid-column:1;color:var(--mute);font-size:14px}
+.src li i{grid-row:1/3;grid-column:2;align-self:center}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.log time{font-variant-numeric:tabular-nums;color:var(--p);font-weight:600}
+.human{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.human li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.human b{display:block}
+</style>
+<section class="view" id="v-auto" hidden>
+  <div class="ph"><h1>Autopilot</h1><p>Everything the Radar does in the background while you're on site. Switch any of it off, or have it ask you before anything is sent.</p></div>
+  <div class="status"><span class="dot" aria-hidden="true"></span><b id="autoCount"></b><span>Every email goes from your own address, signed by you. Nothing is sent to a new contact without an unsubscribe line.</span></div>
+  <div class="rows" id="autoList"></div>
+  <h2 class="sec">The only things left for you</h2>
+  <ul class="human"><li><b>Make the calls</b>Number, name and script ready, with a reminder on the day</li><li><b>Price the job</b>Quote builder uses your saved rates</li><li><b>Go and see the site</b>Booked straight into your calendar</li></ul>
+  <div class="two-col" style="margin-top:24px">
+    <div class="card"><h2>Today's activity</h2><ol class="log" id="logList"></ol></div>
+    <div class="card"><h2>Sources it checks every night</h2><ul class="src" id="srcList"></ul></div>
+  </div>
+  <p class="note">Figures and times in the log are example output for the demo. The sources are real.</p>
+</section>
+
+<style>
+.live{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--pf);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:18px}
+.live b{font-size:19px}.live p{margin:4px 0 0;opacity:.92;font-size:15px;max-width:58ch}
+.livebtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#fff;color:#4a1fc0;font-weight:600;text-decoration:none}
+.livebtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.call{display:grid;gap:10px}
+.chd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.chd h3{font-size:19px;margin-top:6px}
+.tel{font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap}
+.reason{margin:0;font-size:17px}
+.cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:0;background:var(--bg);border-radius:12px;padding:12px 14px}
+.cf dt{font-size:13px;color:var(--mute)}.cf dd{margin:0;font-size:15px}
+.idbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.idbox dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;margin:8px 0 0}
+.idbox dt{font-size:13px;color:var(--mute)}.idbox dd{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.idbox dd a{color:var(--p)}
+.nextline{margin:0;font-size:15px}.nextline b{color:var(--p)}
+.convo{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.convo[hidden]{display:none}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.msg.ai{background:var(--pbg);justify-self:start;border-bottom-left-radius:4px}
+.msg.them{background:var(--bg);border:1px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.steps li b{color:var(--p)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mini span{color:var(--mute);font-size:13px;margin-inline-start:auto}
+</style>
+<section class="view" id="v-calls" hidden>
+  <div class="ph"><h1>Calls</h1><p>Every call your assistant answers is written up here: who rang, why, the details, and what happens next. Nothing gets lost when you're on site.</p></div>
+  <div class="live"><div><b>Hear it for real</b><p>Talk to CBD's assistant yourself. Press Talk on the page that opens, then come back here.</p></div>
+    <a class="livebtn" href="https://dashboard.vapi.ai/assistants/f18f35d7-a268-4124-b32a-7cc709b07135" target="_blank" rel="noopener">Talk to CBD's assistant</a></div>
+  <div class="two-col">
+    <div class="rows" id="callList"></div>
+    <div class="card"><h2>How it handles calls</h2><ol class="steps">
+      <li><b>1</b><span>Your phone rings first. It only answers after 4 rings, or out of hours.</span></li>
+      <li><b>2</b><span>Takes their name, number, email and address, then the job, when it starts and when they need a price.</span></li>
+      <li><b>3</b><span>Books a callback into your calendar. It never quotes prices.</span></li>
+      <li><b>4</b><span>Emergencies get safety advice, then go straight to the on-call mobile.</span></li>
+      <li><b>5</b><span>Writes the call up here with a summary and the full transcript, and texts you.</span></li></ol></div>
+  </div>
+  <p class="note">The calls on this page are made up to show how it works. Callers, companies and numbers are invented.</p>
+</section>
+
+<style>
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:14px;color:var(--mute)}
+.f input,.f select{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:end;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
+.flabel{font-size:14px;color:var(--mute)}
+.f label b,.flabel b{color:var(--p)}
+.qtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qtiles button{display:grid;text-align:start;gap:2px;padding:10px 12px;min-height:64px}
+.qtiles button small{color:var(--mute);font-size:13px}
+.qtiles button[aria-pressed=true]{border-color:var(--p);background:var(--pbg)}
+.qtiles button[aria-pressed=true] b{color:var(--p)}
+.rates{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.rates summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.qtotal{font-size:clamp(36px,6vw,52px);font-weight:700;letter-spacing:-.03em;color:var(--p);line-height:1.1;margin:4px 0 10px}
+.qrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}.qrow span{display:block;color:var(--mute);font-size:14px}
+</style>
+<section class="view" id="v-quotes" hidden>
+  <div class="ph"><h1>Quotes</h1><p>Three questions and the price is done, from your own rates. Send it from here and the chasers are set for you.</p></div>
+  <div class="two-col">
+    <div class="card qform">
+      <div class="f"><label for="qFor"><b>1.</b> Who's it for?</label><select id="qFor"></select></div>
+      <div class="f"><span class="flabel"><b>2.</b> What's the job?</span><div class="qtiles">
+        <button data-qt="flat" aria-pressed="true"><b>Flats or studios</b><small>Priced per unit</small></button>
+        <button data-qt="plot" aria-pressed="false"><b>New-build houses</b><small>Priced per house</small></button>
+        <button data-qt="cat" aria-pressed="false"><b>Office or shop fit-out</b><small>Priced per m²</small></button>
+        <button data-qt="ref" aria-pressed="false"><b>Commercial refurb</b><small>Priced per m²</small></button></div></div>
+      <div class="f"><label for="qQty"><b>3.</b> <span id="qUnit">How many units</span></label><input id="qQty" type="number" min="0" inputmode="numeric" value="12"></div>
+      <details class="rates"><summary>Your rates and extras</summary>
+        <div class="pair"><div class="f"><label for="qRate">Rate (£)</label><input id="qRate" type="number" min="0" value="3200"></div><div class="f"><label for="qMar">Margin (%)</label><input id="qMar" type="number" min="0" value="15"></div></div>
+        <div class="pair"><div class="f"><label for="qTest">Testing and certs (%)</label><input id="qTest" type="number" min="0" value="4"></div><div class="f"><label for="qPre">Prelims (%)</label><input id="qPre" type="number" min="0" value="8"></div></div>
+        <p class="note" style="margin:0">Example rates. CBD sets these once and every quote uses them.</p></details>
+    </div>
+    <div class="card"><span class="flabel">Total, excluding VAT</span><div class="qtotal" id="qTotal">£0</div>
+      <table><tbody id="qTable"></tbody></table>
+      <div class="dacts" style="margin-top:16px"><button class="pri" id="qSend">Send quote</button><button id="qCopy">Copy</button><span class="note" id="qMsg" style="margin:0"></span></div>
+      <p class="note">Once it's sent, it's chased on day 2, 7 and 14 automatically.</p></div>
+  </div>
+  <h2 class="sec">Quotes out</h2>
+  <div class="card" id="qList"></div>
+  <p class="note">This is a quick budget price from per-unit rates. For full tenders, CBD's own pricing sheet can be loaded in so every line item comes from its real costs.</p>
+</section>
+
+
+<style>
+.checks{display:grid;gap:4px}
+.checks label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}
+.checks input{flex:none;width:22px;height:22px;accent-color:var(--p)}
+.checks h4{margin:12px 0 2px;font-size:14px;color:var(--mute);font-weight:500}
+.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.prog i{display:block;height:100%;background:var(--p);width:0}
+.mcr{border-top:1px solid var(--line);padding:12px 0}
+.mcr:first-of-type{border-top:0;padding-top:0}
+.mcr p{margin:4px 0;font-size:15px}
+</style>
+<section class="view" id="v-pack" hidden>
+  <div class="ph"><h1>Get approved</h1><p>Big builders like Kier and Galliford Try keep a list of subcontractors they're allowed to use. If you're not on it, you don't get asked to price, however good you are. To get on it, they want proof you're qualified, insured and safe. This page keeps that proof in one place and shows what each builder asks for.</p></div>
+  <div class="two-col">
+    <div class="card"><h2>CBD's paperwork</h2><p class="meta" style="margin:-4px 0 10px">The documents a builder asks for before they'll let CBD price. Tick what CBD already has.</p><div id="readyPct" style="font-weight:600"></div><div class="prog"><i id="readyBar"></i></div><div class="checks" id="readyList"></div></div>
+    <div class="card"><h2>What each builder asks for</h2><div id="mcList"></div></div>
+  </div>
+  <p class="note">From each builder's own page on joining their approved list, checked 20 Dec 2026.</p>
+</section>
+
+<style>
+input[type=range]{width:100%;accent-color:var(--p);min-height:44px}
+.big{font-size:30px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+</style>
+<section class="view" id="v-setup" hidden>
+  <div class="ph"><h1>Settings</h1><p>Set up once around how CBD works. Changes apply straight away.</p></div>
+  <div class="grid3">
+    <div class="card"><h2>Where</h2>
+      <div class="f"><label for="setDist">Furthest you'll travel from Greenhithe</label><div class="big" id="distOut">60 miles</div><input type="range" id="setDist" min="5" max="60" step="5" value="60"></div>
+      <div class="checks" id="setAreas"></div></div>
+    <div class="card"><h2>What</h2>
+      <div class="checks" id="setTypes"></div>
+      <div class="f" style="margin-top:12px"><label for="setMin">Smallest job worth hearing about</label><select id="setMin"><option value="0">Anything</option><option value="5">5+ homes, or any commercial job</option><option value="20">20+ homes, or commercial jobs over £1m</option></select></div>
+      <div class="checks"><h4>Project stage</h4>
+        <label><input type="checkbox" id="stEarly"> Approved, no contractor yet</label>
+        <label><input type="checkbox" id="stMc"> Main contractor just appointed</label>
+        <label><input type="checkbox" id="stSite"> Already on site</label></div></div>
+    <div class="card"><h2>Alerts and emails</h2>
+      <div class="f"><label for="setDay">Weekly summary email</label><select id="setDay"><option>Monday 7am</option><option>Sunday 6pm</option><option>Friday 3pm</option></select></div>
+      <div class="f"><label for="setTo">Send to</label><input id="setTo" type="email"></div>
+      <div class="checks"><label><input type="checkbox" id="setUrgent"> Text me straight away when a job scores 90 or more</label>
+        <label><input type="checkbox" id="setCrm"> Add new jobs to my follow-ups automatically</label></div>
+      <div class="pair" style="margin-top:8px"><div class="f"><label for="setName">Sign emails as</label><input id="setName"></div><div class="f"><label for="setPhone">Phone on emails</label><input id="setPhone"></div></div>
+      <p class="note">The email address and phone number are placeholders.</p></div>
+  </div>
+</section>
+
+<style>
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.hic{width:52px;height:52px;border-radius:14px;background:var(--pbg);display:grid;place-items:center}
+.hic svg{width:28px;height:28px;stroke:var(--p);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.how li div>span{display:block}
+.how li i{font-style:normal;font-size:13px;font-weight:600;color:var(--p)}
+.how li b{display:block;font-size:17px;margin:4px 0}
+.how li span{color:var(--mute);font-size:15px}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.diff div{padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
+.diff div:nth-child(-n+2){border-top:0;font-weight:600;background:var(--bg)}
+.diff div:nth-child(even){border-inline-start:1px solid var(--line)}
+.diff div:nth-child(even):not(:nth-child(2)){color:var(--ink)}
+.diff div:nth-child(odd):not(:first-child){color:var(--mute)}
+.hero{font-size:clamp(34px,6vw,50px);font-weight:700;letter-spacing:-.03em;color:var(--p);line-height:1}
+.out{display:grid;gap:8px;margin-top:14px}
+.out div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:720px}
+.mhead{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.mhead b{color:var(--ink)}
+.mbody{padding:18px}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow .n{font-weight:700;color:var(--p);font-size:18px}
+.mrow p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-how" hidden>
+  <div class="ph"><h1>How it works</h1><p>What happens behind the scenes, what makes it different, and what it's worth to CBD.</p></div>
+  <ol class="how" id="flow"></ol>
+  <h2 class="sec">Lead lists give you data. The Radar gets you in the door.</h2>
+  <div class="diff">
+    <div>A typical lead list</div><div>Project Radar for CBD</div>
+    <div>Thousands of planning applications to dig through yourself</div><div>Only jobs that suit CBD's trade, size and travel distance, ranked</div>
+    <div>Usually a company name</div><div>The decision-maker, their published phone and email, and what to say</div>
+    <div>Planning only</div><div>Planning, contractor appointments, tenders, awarded contracts and contractors recruiting</div>
+    <div>You write every email and remember every follow-up</div><div>Emails, call scripts and follow-up dates ready for every lead</div>
+    <div>Missed calls go to the next electrician</div><div>Every call answered, details texted to you</div>
+    <div>Nothing on getting approved</div><div>What each contractor needs, and CBD's paperwork ready to send</div>
+    <div>Same service for everyone</div><div>Set up around CBD and run by a person you can call</div>
+  </div>
+  <h2 class="sec">What it's worth</h2>
+  <div class="two-col">
+    <div class="card"><h2>CBD's numbers</h2>
+      <div class="pair"><div class="f"><label for="rLeads">Good leads a month</label><input id="rLeads" type="number" min="0" value="20"></div><div class="f"><label for="rInv">Become a pricing invite (%)</label><input id="rInv" type="number" min="0" max="100" value="15"></div></div>
+      <div class="pair"><div class="f"><label for="rWin">Tenders won (%)</label><input id="rWin" type="number" min="0" max="100" value="25"></div><div class="f"><label for="rAvg">Average job value (£)</label><input id="rAvg" type="number" min="0" value="60000"></div></div>
+      <div class="pair"><div class="f"><label for="rMar">Margin (%)</label><input id="rMar" type="number" min="0" max="100" value="20"></div><div class="f"><label for="rCost">System cost a month (£)</label><input id="rCost" type="number" min="0" value="0"></div></div>
+      <p class="note">Starting guesses. Fill them in together.</p></div>
+    <div class="card"><h2>Over a year</h2><div class="hero" id="rProfit">£0</div><p style="margin:6px 0 0;color:var(--mute)">extra profit from work CBD wouldn't otherwise have heard about in time</p><div class="out" id="rOut"></div></div>
+  </div>
+  <h2 class="sec">The weekly summary email</h2>
+  <div class="mail"><div class="mhead"><b>Project Radar</b> to the CBD Electrics team<br>Subject: <b>Your best new jobs this week</b></div>
+    <div class="mbody"><p style="margin-top:0">Morning. Here's what's new for CBD this week, best first. Each one has the contact details and an email ready to send.</p><div id="mailList"></div><div id="mailOpp"></div></div></div>
+</section>
+
+</main>
+</div>
+
+<style>
+#det{border:0;padding:0;margin:0;inset:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:min(680px,100%);background:var(--bg);color:var(--ink)}
+#det::backdrop{background:rgba(10,10,20,.45)}
+.dh{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dh h2{font-size:22px}
+.dh p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.db{padding:18px 20px 32px;display:grid;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px}
+.facts div span{display:block;font-size:13px;color:var(--mute)}
+.why{margin:0;font-size:16px}
+.who b{font-size:17px}
+.who .role{color:var(--mute);font-size:14px;display:block}
+.contact{display:grid;gap:8px;margin:12px 0}
+.contact a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink);background:var(--bg)}
+.contact a span{color:var(--mute);font-weight:400;font-size:13px;margin-inline-start:auto}
+.cbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font-weight:600;background:var(--bg)}
+.cbtn svg{width:20px;height:20px;stroke:var(--p);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cbtn span{color:var(--mute);font-weight:400;font-size:13px;margin-inline-start:auto}
+.pair2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-bottom:12px}
+textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical;width:100%}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.hist li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.hist li:first-child{border-top:0;padding-top:0}
+.hist time{font-size:13px;color:var(--mute)}
+.tip{margin:0;font-size:15px;background:var(--pbg);border-radius:10px;padding:10px 12px}
+.plan{display:grid;gap:6px}
+.pstep{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;min-height:52px;padding:6px 12px}
+.pstep i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.pstep.done i{background:var(--okbg);color:var(--ok);border-color:transparent}
+.pstep.next i{background:var(--pf);color:#fff;border-color:transparent}
+.pstep[aria-pressed=true]{border-color:var(--p)}
+.pstep small{color:var(--mute);font-size:13px}
+#pText{white-space:pre-wrap;font:15px/1.55 Geist,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 0;max-height:360px;overflow:auto}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<dialog id="det" aria-labelledby="dName">
+  <div class="dh"><div><h2 id="dName"></h2><p id="dSub"></p></div><button id="dClose">Close</button></div>
+  <div class="db" id="dBody"></div>
+</dialog>
+
+<style>
+#dial{border:0;border-radius:20px;padding:0;width:min(400px,calc(100% - 24px));background:var(--card);color:var(--ink)}
+#dial::backdrop{background:rgba(10,10,20,.5)}
+.dlh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dlb{padding:18px;display:grid;gap:12px}
+#dlNum{font-size:26px;text-align:center;border:0;border-bottom:2px solid var(--line);background:none;padding:6px;font-variant-numeric:tabular-nums;width:100%}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys button{min-height:56px;font-size:22px;border-radius:14px;background:var(--bg)}
+.callbtn{background:#12924f;border-color:#12924f;color:#fff;font-weight:600;min-height:56px;font-size:17px;border-radius:14px}
+.endbtn{background:#c62828;border-color:#c62828;color:#fff;font-weight:600;min-height:56px;font-size:17px;border-radius:14px}
+.lv2{text-align:center}
+.lv2 b{display:block;font-size:20px}
+.lv2 .tm{font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;margin:6px 0}
+#dlScript{white-space:pre-wrap;font:14px/1.5 Geist,system-ui,sans-serif;background:var(--bg);border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin:0;text-align:start}
+.outs{display:grid;gap:8px}
+.outs button[aria-pressed=true]{border-color:var(--p);background:var(--pbg);color:var(--p);font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16161d;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:100;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+</style>
+<dialog id="dial" aria-labelledby="dlName">
+  <div class="dlh"><div><b id="dlName">Call</b><div class="note" style="margin:0">Calls go out from CBD's business number</div></div><button id="dlClose">Close</button></div>
+  <div class="dlb">
+    <div id="dlPad">
+      <label for="dlNum" class="flabel">Number</label><input id="dlNum" inputmode="tel" autocomplete="off">
+      <div class="keys" style="margin:12px 0"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key=" ">␣</button><button data-key="0">0</button><button id="dlBack" aria-label="Delete">⌫</button></div>
+      <button class="callbtn" id="dlCall" style="width:100%">Call</button>
+    </div>
+    <div id="dlLive" hidden><div class="lv2"><b id="dlState">Calling…</b><div class="tm" id="dlTime">00:00</div><p class="note" style="margin:0 0 10px">Recorded and written up for you after the call</p></div>
+      <details open><summary class="flabel" style="cursor:pointer;min-height:36px">Your script</summary><pre id="dlScript"></pre></details>
+      <button class="endbtn" id="dlEnd" style="width:100%;margin-top:12px">End call</button></div>
+    <div id="dlAfter" hidden><b>How did it go?</b>
+      <div class="outs" style="margin:10px 0"><button data-out="Spoke to them, they're interested">Spoke to them, they're interested</button><button data-out="Spoke to them, call back later">Spoke to them, call back later</button><button data-out="Left a voicemail">Left a voicemail</button><button data-out="No answer">No answer</button></div>
+      <textarea id="dlNote" rows="2" placeholder="Anything to remember? Name, what they said"></textarea>
+      <button class="pri" id="dlSave" style="width:100%;margin-top:10px">Save and schedule the next step</button></div>
+    <p class="note" style="margin:0">Demo: no real call is made. In the live version this rings out through CBD's business number.</p>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const P=[
+ {id:'belgrove',val:'£10m+ for the whole package. CBD goes for a section or labour with the M&E contractor',mid:0,council:'Camden',cat:'fitout',stg:'early',name:'Belgrove House, King\'s Cross',area:'Central London',place:'King\'s Cross, N1',dist:20,score:94,date:'2026-12-03',type:'Office fit-out',size:'About 200,000 sq ft, 9 storeys',stage:'Fit-out about to start',open:true,dev:'Precis Advisory (developer); Microsoft (tenant)',mc:'Fit-out contractor not named yet. Interiors: TP Bennett',why:'Microsoft is fitting out a 9-storey HQ over about 18 months, and the building has no working power yet. That is a big electrical scope. Get known to the fit-out bidders before the packages go out.',contact:'Fit-out contractors bidding for the job, and TP Bennett\'s project team',src:'https://bdcmagazine.com/2026/12/microsofts-kings-cross-relocation-unlocks-major-london-office-fit-out-opportunity/',srcN:'BDC Magazine, 3 Dec 2026'},
+ {id:'ormside',val:'£0.7m–£1.1m',mid:900000,council:'Southwark',cat:'resi',stg:'early',name:'78–94 Ormside Street, Old Kent Road',area:'SE London',place:'Peckham, SE15',dist:15,score:91,date:'2026-12-14',type:'New build, co-living',size:'164 studios, up to 10 storeys',stage:'Planning approved 14 Dec',open:true,dev:'Tailored Living Solutions (applicant)',mc:'Not appointed yet',why:'Approved this week, and no main contractor is named yet. 164 studios means a lot of repeat flat fit-outs plus landlord supplies and communal systems, which suits CBD\'s residential work.',contact:'Josh Chadd, Managing Director (details below)',src:'https://britbrief.co.uk/business/property/co-living-scheme-with-164-studios-approved-near-old-kent-road.html',srcN:'Brit Brief, Dec 2026'},
+ {id:'smithfield',val:'£3m–£6m in total. CBD goes for a section of it',mid:0,council:'City of London',cat:'refurb',stg:'mc',name:'12 Smithfield, City of London',area:'Central London',place:'Smithfield, EC1',dist:19,score:89,date:'2026-12-16',type:'Office retrofit',size:'About 120,000 sq ft',stage:'Main contractor picked 16 Dec',open:false,dev:'Railpen',mc:'Galliford Try (preferred contractor)',why:'Galliford Try was named this week and will be putting together its subcontractor list now. This is the best time to get onto it for the electrical package.',contact:'Galliford Try Building London: procurement team',src:'https://www.constructionenquirer.com/2026/12/16/galliford-try-bags-major-london-city-office-retrofit/',srcN:'Construction Enquirer, 16 Dec 2026'},
+ {id:'blackheath',val:'£200k–£320k',mid:260000,council:'Lewisham',cat:'resi',stg:'early',name:'Blackheath Station car park',area:'SE London',place:'Blackheath, SE3',dist:11,score:86,date:'2026-12-10',type:'New build, residential',size:'45 homes, 3 to 5 storeys',stage:'Planning approved 10 Dec',open:true,dev:'Acorn Property Group',mc:'Not appointed yet. Architect: John Pardey Architects',why:'A mid-size housing scheme 11 miles from Greenhithe that has only just been approved. Acorn will pick its contractors in the next few months.',contact:'Duncan Rothwell, Group Commercial and Project Director (details below)',src:'https://www.housingtoday.co.uk/news/south-east-london-housing-scheme-approved-after-contentious-planning-process/5145669.article',srcN:'Housing Today, 14 Dec 2026'},
+ {id:'redlion',val:'£2.5m–£5m in total. CBD goes for a section of it',mid:0,council:'Camden',cat:'refurb',stg:'mc',name:'The Fenner, Red Lion Square',area:'Central London',place:'Holborn, WC1',dist:19,score:83,date:'2026-10-15',type:'Office retrofit',size:'About 100,000 sq ft, about £60m',stage:'Main contractor picked',open:false,dev:'Railpen',mc:'Kier (preferred contractor)',why:'Same client as 12 Smithfield. If CBD gets onto Kier\'s list here, it can point to that when Railpen\'s other jobs come up.',contact:'Kier London commercial team. MD: David Rowsell',src:'https://www.constructionenquirer.com/?p=511804',srcN:'Construction Enquirer, Oct 2026'},
+ {id:'northfleet',val:'£1m–£1.5m across the final phases',mid:1250000,council:'Ebbsfleet',cat:'resi',stg:'mc',name:'Northfleet Harbour Village, final phases',area:'Kent',place:'Northfleet, DA11',dist:4,score:81,date:'2026-06-10',type:'New build, residential',size:'107 houses, plus 143 homes on parcels 12 and 13',stage:'Final phases approved',open:false,dev:'Bellway',mc:'Bellway builds in-house',why:'This is 4 miles from CBD\'s base. Bellway hires electrical subcontractors by plot, and being local keeps travel and van costs down.',contact:'Bellway Kent: buying and commercial team',src:'https://www.kentonline.co.uk/gravesend/news/final-stages-of-630-home-riverside-development-approved-340930/',srcN:'KentOnline, 2026'},
+ {id:'ebbsfleet',val:'£10m+ over several years, plot by plot',mid:0,council:'Ebbsfleet',cat:'resi',stg:'early',name:'Ebbsfleet Central East',area:'Kent',place:'Ebbsfleet, DA10',dist:3,score:79,date:'2026-03-25',type:'New build, mixed use',size:'About 2,100 homes, plus offices, retail and a school',stage:'Formally approved; conditions being cleared',open:true,dev:'Ebbsfleet Development Corporation (promoter)',mc:'Not named yet; plots go to developers',why:'A long-term pipeline 3 miles from Greenhithe. New condition applications (for example EDC/26/0188) show it is moving. The Radar watches each plot and alerts CBD as each developer is named.',contact:'Ebbsfleet Development Corporation\'s delivery team, then each plot\'s developer',src:'https://www.kentonline.co.uk/dartford/news/funding-secured-for-primary-school-as-new-garden-city-centr-338167/',srcN:'KentOnline, 2026'},
+ {id:'spring',val:'Main package already let',mid:0,council:'Westminster',cat:'fitout',stg:'site',name:'Ireland House, 10 Spring Gardens',area:'Central London',place:'Westminster, SW1',dist:19,score:70,date:'2026-10-28',type:'Office fit-out',size:'5 floors, scheme valued around £36.7m',stage:'On site until summer 2027',open:false,dev:'Ireland\'s Department of Foreign Affairs (client); The Crown Estate (landlord)',mc:'McLaren (main contractor); Graham (fit-out)',why:'Probably too late for the main electrical package. Worth a call about extra labour and small works, and to get onto Graham\'s list for future fit-outs.',contact:'Graham Interior Fit Out: London procurement team',src:'https://www.constructionnews.co.uk/contracts/graham-wins-fit-out-job-at-37m-irish-hub-in-london-28-10-2026/',srcN:'Construction News, 28 Oct 2026'},
+ {id:'margate',val:'Specialist process electrics',mid:0,council:'Thanet',cat:'industrial',stg:'early',name:'Waste-to-hydrogen plant, Margate',area:'Kent',place:'Margate, CT9',dist:55,score:58,date:'2026-12-04',type:'Industrial new build',size:'About £120m',stage:'Planning approved',open:true,dev:'Hydrogen Transition Energy (HTE)',mc:'Not appointed yet',why:'A big job, but mostly specialist industrial and process electrics. It is shown so CBD can see the range, and it ranks lower for fit. CBD can switch off this kind of lead in its settings.',contact:'HTE\'s project director',src:'https://www.pvtime.org/gbp-120-m-hte-secures-planning-consent-for-kent-waste-hydrogen-plant',srcN:'PVTIME, 4 Dec 2026'}
+];
+const F=[
+ {id:'g1198',ref:'20261198',council:'Gravesham',site:'Site of permission 20251086',what:'Approval of condition 5 (lighting design plan) and condition 6 (biodiversity enhancement)',status:'Received 8 Dec 2026',dist:6,cat:'any',sz:1,sig:'The lighting design is being signed off now, so whoever does the electrics is about to be chosen.',src:'https://www.landcycle.com/planning-applications/local-authority/Gravesham/'},
+ {id:'g1211',ref:'20261211',council:'Gravesham',site:'Site of permission 20260657',what:'Non-material amendment to swap in an updated commercial kitchen extraction',status:'Received 9 Dec 2026',dist:6,cat:'fitout',sz:1,sig:'A commercial kitchen fit-out is under way. Extraction needs power and controls, and the fit-out usually needs more.',src:'https://www.landcycle.com/planning-applications/local-authority/Gravesham/'},
+ {id:'b1287',ref:'16/01287/OUTM0112',council:'Bexley',site:'Block A of a 329-home scheme',what:'Details of condition 15 (contamination) for Block A',status:'With case officer, received 7 Dec 2026',dist:7,cat:'resi',sz:2,sig:'Conditions that must be cleared before work starts, on a 329-home scheme. A contractor is getting ready to start.',src:'https://www.scopedbuild.com/london/bexley'},
+ {id:'e0188',ref:'EDC/26/0188',council:'Ebbsfleet',site:'Ebbsfleet International Car Park D, DA10 1EB',what:'Discharge of condition 7 (non-residential uses strategy), Ebbsfleet Central East',status:'Awaiting decision, received 12 Nov 2026',dist:3,cat:'resi',sz:2,sig:'Ebbsfleet Central East is moving. This links to the Ebbsfleet lead already on CBD\'s list.',src:'https://plota.co.uk/planning-applications/ebbsfleet/'},
+ {id:'e0176',ref:'EDC/26/0176',council:'Ebbsfleet',site:'Land at Crete Hall Road, Northfleet, DA11 9AA',what:'Non-material amendment to reserved matters EDC/23/0086, moving affordable housing locations',status:'Awaiting decision, received 6 Nov 2026',dist:4,cat:'resi',sz:2,sig:'A housing phase is having its plans finalised, which normally happens shortly before building starts.',src:'https://plota.co.uk/planning-applications/ebbsfleet/'},
+ {id:'b0303',ref:'26/00303/FULM01',council:'Bexley',site:'152–160 Crayford Road, Crayford',what:'Details of condition 6 (cycle storage)',status:'With case officer, received 5 Aug 2026',dist:5,cat:'resi',sz:1,sig:'Conditions are being cleared on a site 5 miles from CBD.',src:'https://plota.co.uk/planning-applications/bexley/new-homes/'},
+ {id:'g0624',ref:'20260624',council:'Gravesham',site:'Land west of Steeles Wood, Wrotham Road, Meopham',what:'Barn conversion into 5 four-bed homes',status:'Granted (validated 23 Jul 2026)',dist:8,cat:'resi',sz:1,sig:'Five high-spec homes in converted barns, which means a full rewire of each one. A good private job.',src:'https://planning-records.uk/gravesham/2026/index.html'},
+ {id:'m1302',ref:'MC/26/1302',council:'Medway',site:'Land of 73 High Street, Chatham, ME4 4EE',what:'Five-storey block of 6 flats, with office space on the lower and ground floors',status:'Validated 8 Jul 2026',dist:15,cat:'resi',sz:1,sig:'A small mixed-use new build. A good size for CBD to price directly with the developer.',src:'https://planning-records.uk/medway/2026/index.html'},
+ {id:'d0795',ref:'26/00795/FUL',council:'Dartford',site:'31 Court Road, Darenth, DA2 7JJ',what:'Demolish a garage and build one two-storey house',status:'Full application',dist:4,cat:'resi',sz:0,src:'https://sitelens.co.uk/planning-applications/dartford/'},
+ {id:'d1125',ref:'26/01125/FUL',council:'Dartford',site:'101 Hedge Place Road, Greenhithe, DA9 9JY',what:'Change of use from a house to a 6-bed HMO',status:'Refused 2 Dec 2026',dist:1,cat:'resi',sz:0,refused:true,src:'https://plota.co.uk/planning-applications/da9/'}
+];
+const O=[
+ {id:'bakers',kind:'Recruiting now',title:'Electrical subcontractors wanted for insurance repairs',buyer:'Bakers of Danbury, insurance repair division',value:'Ongoing work',dates:'Open now: apply on their site',play:'They\'re growing a subcontractor network for insurance repairs across Essex and Kent, including Dartford, Medway and Maidstone, and electrical works is one of the trades they want. Steady work close to Greenhithe. CBD can apply this week.',src:'https://bakersofdanbury.co.uk/about/vacancies/work-for-subcontractors/'},
+ {id:'kings',kind:'Open tender',title:'Kings Hall refurbishment, Herne Bay',buyer:'Canterbury City Council',value:'£2.0m for the whole job (excluding VAT)',dates:'Questions by 15 Jan 2027, tenders by 12:00 on 22 Jan 2027. Work runs March 2027 to March 2028',play:'The council wants one main contractor. CBD can price the electrical package for the builders bidding, or bid alongside a builder it trusts. The notice marks it as suitable for small and medium firms, and quality counts for 60% of the score.',src:'https://www.theconstructionindex.co.uk/tenders/view/43669'},
+ {id:'southwark',kind:'Just awarded: subcontract to the winners',title:'Southwark electrical term contracts, north and south',buyer:'London Borough of Southwark',value:'About £122.6m across both contracts',dates:'Due to start 4 January 2027, for 5 years with an option of 2 more',play:'Two firms are taking on Southwark\'s communal electrical repairs and refurbishments from January. Big term contractors lean on local subcontractors to keep up. The Radar picks up the award notice and names both winners, so CBD can contact them in the first week.',src:'https://opencouncil.network/councils/southwark/decisions/176298'},
+ {id:'greenwich',kind:'Just awarded: subcontract to the winners',title:'Greenwich electrical testing and associated works',buyer:'Royal Borough of Greenwich',value:'About £38.5m across two areas',dates:'5-year contracts, split into west and east Greenwich',play:'Electrical safety checks on council homes, plus the remedial works, rewires and sub-main installations that follow. The winners need hands for the remedial work, and subcontracting to them gets CBD steady housing work without bidding against them.',src:'https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-06124a'},
+ {id:'westminster',kind:'Coming up',title:'Westminster housing repairs, including electrical',buyer:'Westminster City Council',value:'Several long-term contracts',dates:'Current contracts end between June 2027 and January 2028',play:'Westminster is preparing to re-tender its housing repairs and works contracts, and electrical is one of them. The Radar flags each stage as it\'s published, so CBD has time to get accredited and line up a partner.',src:'https://www.find-tender.service.gov.uk/Notice/061916-2025/PDF'}
+];
+const MC=[
+ {n:'Kier',in:'The Fenner, Red Lion Square',ask:'CHAS Premium Plus, or the Common Assessment Standard through CHAS or Constructionline. Enter the code Kier01 when registering.',src:'https://www.kier.co.uk/supply-chain/collaborating-with-us/'},
+ {n:'Galliford Try',in:'12 Smithfield',ask:'Wants the subcontractors on its list working towards Constructionline Gold. Also finds new subcontractors through Meet the Buyer events.',src:'https://gallifordtry.co.uk/sustainability/supply-chain'},
+ {n:'Jenner Group',in:'Regional main contractor across Kent and Sussex',ask:'Keeps its own list of approved subcontractors. Approach them directly to get on it.',src:'https://jenner-group.co.uk/our-approach/supply-chain/'},
+ {n:'Bellway Kent',in:'Northfleet Harbour Village',ask:'Buys trades plot by plot through its Kent division in West Malling. Approach the buying team with CBD\'s paperwork.',src:'https://www.bellway.co.uk/customer-support/contact-us/division/kent'}
+];
+const READY=[
+ ['niceic','NICEIC Approved Contractor'],
+ ['cas','Constructionline Gold or CHAS (Common Assessment Standard). Kier and Galliford Try ask for this'],
+ ['ins','Public and employer\'s liability insurance certificates'],
+ ['hs','Health and safety policy, plus sample RAMS'],
+ ['cards','ECS or CSCS cards for everyone on site'],
+ ['refs','Three recent projects with references and photos'],
+ ['iso','ISO 9001, 14001 and 45001. Not essential, but Galliford Try favours them']
+];
+const CT={
+ ormside:{first:'Josh',who:[['Josh Chadd','Managing Director and founder','https://tailoredlivingsolutions.com/about-us']],tel:'0203 817 3334',email:'info@tailoredlivingsolutions.com',addr:'4th floor, Sea Building, 127 Great Suffolk Street, London SE1 1PP',reg:'Companies House 07988228',regUrl:'https://find-and-update.company-information.service.gov.uk/company/07988228/officers',tip:'A small team, so the MD is reachable. Mention the Ormside Street approval (planning ref 26/AP/2700) and that CBD is 15 miles away.'},
+ blackheath:{first:'',who:[['Duncan Rothwell','Group Commercial and Project Director (the person who appoints contractors)','https://www.acornpropertygroup.org/about-us-2/meet-the-team'],['Melanie Omirou','Group Managing Director','https://www.acornpropertygroup.org/about-us-2/meet-the-team']],tel:'020 8341 2222',email:'ask@acornpg.org',addr:'1 Frederick Place, London N8 8AF',reg:'Applicant: Blackheath Car Park (M & A) Ltd',regUrl:'https://blackheathstation.co.uk/wp-content/uploads/2025/05/DC_25_139604-PLANNING_STATEMENT-1371502.pdf',tip:'Their planning statement planned a start in early 2026 and finishing around mid-2028. Ask the switchboard for Duncan Rothwell\'s team, and ask who is building it.'},
+ belgrove:{first:'',who:[['Precis Advisory','Developer, head office on Park Lane','https://nla.london/members/precis-advisory']],tel:'0207 297 4100',email:'',addr:'93 Park Lane, London W1K 7TB',reg:'Companies House 11692152',regUrl:'https://find-and-update.company-information.service.gov.uk/company/11692152',tip:'Ask who has the fit-out contract, then go to that contractor and its M&E firm for a section or labour.'},
+ smithfield:{first:'',who:[['Galliford Try Building, London and South East Commercial','Regional office running 12 Smithfield','https://www.gallifordtry.co.uk/contact?division=Building'],['Andrew Spencer','Group Procurement and Supply Chain Director','https://www.constructionline.co.uk/?p=36030']],tel:'01895 855 000',email:'',addr:'Blake House, 3 Frayswater Place, Cowley, Uxbridge UB8 2AD',reg:'',regUrl:'',tip:'Ask for the 12 Smithfield project team or the commercial and procurement team. Mention Constructionline, which is what they look for.'},
+ redlion:{first:'',who:[['David Rowsell','Managing Director, Kier Construction London and Thames Valley','https://www.constructionnews.co.uk/contractors/kier/kier-eyes-london-office-market-with-new-specialist-unit-14-10-2026']],tel:'020 7462 2750',email:'',addr:'6 Cavendish Place, London W1G 9NB',reg:'',regUrl:'',tip:'Ask for the commercial team on The Fenner. Join Kier\'s approved list first, using the code Kier01.'},
+ northfleet:{first:'',who:[['Bellway Kent','Divisional office: ask for the buying department','https://www.bellway.co.uk/customer-support/contact-us/division/kent']],tel:'01732 879 750',email:'',addr:'30 Tower View, Kings Hill, West Malling ME19 4UY',reg:'',regUrl:'',tip:'Bellway buys trades plot by plot. Ask for the buyer covering Northfleet Harbour Village and offer to price a few plots.'},
+ ebbsfleet:{first:'',who:[['Ebbsfleet Development Corporation','General enquiries. The planning team is on 0303 444 8832','https://ebbsfleetgardencity.org.uk/who-we-are/contact-us']],tel:'0303 444 2586',email:'hello@ebbsfleetdc.org.uk',addr:'',reg:'',regUrl:'',tip:'Ask which developers have the next plots at Ebbsfleet Central East. Then each developer becomes its own lead.'},
+ margate:{first:'',who:[['Hydrogen Transition Energy','Developer','https://hydrogen-te.com/contact-us']],tel:'0333 305 8819',email:'info@hydrogen-te.com',addr:'Kent Innovation Centre, Millennium Way, Broadstairs CT10 2QQ',reg:'',regUrl:'',tip:'Specialist job. Ask who their M&E or EPC contractor will be.'}
+};
+const OC={bakers:{tel:'01245 225876',email:'info@bakersofdanbury.co.uk'},kings:{tel:'',email:'procurement@canterbury.gov.uk'}};
+const MCT={'Jenner Group':'01303 255 444 · enquiries@jenner-group.co.uk','Bellway Kent':'01732 879 750 (divisional office)','Kier':'020 7462 2750 (London office)','Galliford Try':'01895 855 000 (London and South East office)'};
+const SEQ=[['Day 0','Email','Intro email'],['Day 1','Call','First call'],['Day 5','Email','Follow-up email'],['Day 8','Call','Second call'],['Day 12','Email','Your paperwork and a meeting request']];
+const CALLS={
+ mc:{m:[
+  ['ai','Good afternoon, CBD Electrics. The team are out on site at the moment, so I\'m their assistant. How can I help?'],
+  ['them','Hi, it\'s Dan, site manager at Harbourside Build. We\'ve got 12 flats going up in Swanscombe and need an electrical price.'],
+  ['ai','Thanks, Dan. Is that first and second fix for all 12 flats, plus the landlord supply and communal lighting?'],
+  ['them','Yes, the full package. Drawings are ready.'],
+  ['ai','When do you need the price back, and when are you looking to start on site?'],
+  ['them','Price by the 15th of January, and we\'re starting in March.'],
+  ['ai','Lovely. Can I take your full name and the best number to reach you?'],
+  ['them','Dan Mercer. 07700 900481 is my mobile.'],
+  ['ai','Thanks, Dan. And what\'s the site address?'],
+  ['them','Kestrel Wharf, Wharf Road, Swanscombe, DA10.'],
+  ['ai','Got it. That\'s about 2 miles from our base in Greenhithe. What\'s the best email for the drawings and tender documents?'],
+  ['them','dan.mercer@harbourside-build.co.uk'],
+  ['ai','Perfect. When\'s best for the director to call you back?'],
+  ['them','Before 8 in the morning, or after 4.'],
+  ['ai','I\'ve booked a call back from the director tomorrow at 8am. You\'ll get a text confirming that now. Thanks, Dan.']],
+  pipe:'Harbourside Build: 12 flats, Swanscombe'},
+ ll:{m:[
+  ['ai','Good morning, CBD Electrics. The team are on site right now, so I\'m their assistant. How can I help?'],
+  ['them','Hi, I\'ve got three rented flats in Dartford and I need EICRs on all of them before new tenants move in.'],
+  ['ai','No problem, we\'re NICEIC approved and do electrical safety reports regularly. Can I take your name and the best number for you?'],
+  ['them','Priya Shah. 07700 900237.'],
+  ['ai','Thanks, Priya. What\'s the address of the flats?'],
+  ['them','Flats 1, 2 and 4, 27 Orchard Rise, Dartford, DA1.'],
+  ['ai','Are the flats empty at the moment, or will we need to arrange access with tenants?'],
+  ['them','Flats 1 and 2 are empty. Flat 4 has a tenant until the end of the month.'],
+  ['ai','When do you need the reports by?'],
+  ['them','Within the next two weeks, ideally.'],
+  ['ai','I\'ve put in a provisional visit next Wednesday morning for the two empty flats. What\'s the best email for the reports and paperwork?'],
+  ['them','priya@shahlettings.co.uk'],
+  ['ai','Perfect. The office will confirm the price and arrange flat 4 with you. You\'ll get a confirmation text shortly.']],
+  pipe:'Landlord: 3 x EICR, Dartford'},
+ em:{m:[
+  ['ai','CBD Electrics, out-of-hours line. Is this an emergency?'],
+  ['them','I think so. Half the sockets in the kitchen have gone off and there\'s a burning smell from the fuse box.'],
+  ['ai','Please don\'t touch the fuse box. If it\'s safe to reach, switch off the main switch. If you see smoke or flames, leave the property and call 999. Is anyone in danger right now?'],
+  ['them','No, everyone\'s fine. I\'ve switched it off.'],
+  ['ai','Good, that was the right thing to do. I\'m putting you through to our on-call electrician. Quickly, what\'s your name and the address?'],
+  ['them','Tom Hadley. 9 Larkfield Close, Greenhithe, DA9.'],
+  ['ai','And is this the best number for you?'],
+  ['them','Yes, 07700 900815.'],
+  ['ai','Thank you, Tom. Connecting you now.']],
+  pipe:'Emergency call-out: Greenhithe DA9'}
+};
+const AREAS={'Kent':['Dartford','Gravesham','Ebbsfleet','Medway','Thanet'],'South-east London':['Bexley','Greenwich','Lewisham','Southwark'],'Central London':['City of London','Camden','Westminster']};
+const TYPES={resi:'New-build homes and flats',fitout:'Commercial fit-outs',refurb:'Office refurbs and retrofits',industrial:'Industrial and process plants'};
+const STAGES=['Spotted','Contacted','Replied','Quote sent','Won'];
+const T={cat:{r:95,u:'m²'},plot:{r:4800,u:'plots'},flat:{r:3200,u:'units'},ref:{r:70,u:'m²'}};
+function email(p,i=0){
+ const to=p.open?p.dev.split(' (')[0]:p.mc.split(' (')[0],sig=`Thanks,\n${st.set.name}\nCBD Electrics · NICEIC Approved Contractor\n${st.set.phone}`;
+ if(i===1)return `Subject: Re: Electrical package: ${p.name}
+
+Hi${(CT[p.id]||{}).first?' '+CT[p.id].first:''},
+
+Just following up on my note last week about ${p.name}.
+
+We're local, about ${p.dist} miles away in Greenhithe, so we can get to site quickly and keep a steady team on it. If it would help, I'm happy to send our accreditations and insurance now, so we're set up on your system before the package goes out.
+
+Who should I send them to?
+
+${sig}`;
+ if(i===2)return `Subject: CBD Electrics: our details for your approved list
+
+Hi${(CT[p.id]||{}).first?' '+CT[p.id].first:''},
+
+To save you chasing, here are our details for your approved list, ready for when you put the electrical package for ${p.name} together:
+
+- NICEIC Approved Contractor certificate
+- Public and employer's liability insurance
+- Health and safety policy and sample RAMS
+- Recent residential and commercial projects, with references
+
+If it's too early to price, I'd still like to meet on site or at your office for 15 minutes so you know who we are when it goes out. Does early January work?
+
+${sig}`;
+ return `Subject: Electrical package: ${p.name}
+
+Hi${(CT[p.id]||{}).first?' '+CT[p.id].first:''},
+
+Congratulations on ${p.open?'getting approval for':'being appointed on'} ${p.name}. We saw the news this week.
+
+I'm getting in touch from CBD Electrics. We're an NICEIC Approved Contractor based in Greenhithe, about ${p.dist} miles from the site. We work as the electrical subcontractor for main contractors and developers across Kent and London, from small alterations up to full residential and commercial fit-outs.
+
+When you're ready to put the electrical package out to tender, we'd like to price it. We can also send over our accreditations, insurance and some recent projects for your approved list in the meantime.
+
+Who's the best person at ${to} to speak to about this?
+
+${sig}`}
+function call(p,n){const c=CT[p.id]||{},who=(c.who||[])[0];
+ const ask=who&&!ORG.test(who[0])?who[0]:'whoever handles subcontractors for '+p.name;
+ return `${n===1?'FIRST CALL':'SECOND CALL'}${c.tel?' · '+c.tel:''}
+
+To the switchboard:
+"Hi, I'm calling from CBD Electrics. Could I speak to ${ask}, please? It's about the electrical package on ${p.name}."
+
+When you get through:
+"${n===1?'I sent you a quick email yesterday.':'I emailed you last week, and I wanted to put a voice to it.'} We're an NICEIC electrical contractor in Greenhithe, about ${p.dist} miles from the site. We do residential and commercial fit-outs as a subcontractor. Where are you up to with the electrical package?"
+
+Questions to ask:
+- Has a main contractor or M&E contractor been appointed? If so, who's the best contact there?
+- When do you expect to send the electrical package out to tender?
+- What do you need from us to get on your approved list?
+${n===2?'- Could we come and see you or the site for 15 minutes in January?\n':''}
+If you get voicemail:
+"Hi, it's CBD Electrics, the NICEIC contractor in Greenhithe, about the electrical package on ${p.name}. ${n===1?'I\'ve emailed over our details.':'I\'ll email over our paperwork for your approved list.'} Our number is ${st.set.phone}. Thanks."
+
+Afterwards: log the outcome in the pipeline. If nobody answers, the next step is already scheduled.`}
+
+
+
+
+
+function settingsUI(){
+ const s=st.set;
+ $('setAreas').innerHTML=Object.entries(AREAS).map(([g,cs])=>`<h4>${g}</h4>`+cs.map(c=>`<label><input type="checkbox" data-area="${c}" ${s.areas.includes(c)?'checked':''}> ${c}</label>`).join('')).join('');
+ $('setTypes').innerHTML='<h4>Job types</h4>'+Object.entries(TYPES).map(([k,l])=>`<label><input type="checkbox" data-type="${k}" ${s.types.includes(k)?'checked':''}> ${l}</label>`).join('');
+ $('setDist').value=s.dist;$('distOut').textContent=s.dist+' miles';
+ $('setMin').value=s.min;$('stEarly').checked=s.early;$('stMc').checked=s.mc;$('stSite').checked=s.site;
+ $('setDay').value=s.day;$('setName').value=s.name;$('setPhone').value=s.phone;$('setTo').value=s.to;$('setUrgent').checked=s.urgent;$('setCrm').checked=s.crm;
+}
+function readSettings(){
+ const s=st.set;
+ s.areas=[...document.querySelectorAll('[data-area]:checked')].map(e=>e.dataset.area);
+ s.types=[...document.querySelectorAll('[data-type]:checked')].map(e=>e.dataset.type);
+ s.dist=+$('setDist').value;$('distOut').textContent=s.dist+' miles';
+ s.min=$('setMin').value;s.early=$('stEarly').checked;s.mc=$('stMc').checked;s.site=$('stSite').checked;
+ s.day=$('setDay').value;s.name=$('setName').value;s.phone=$('setPhone').value;s.to=$('setTo').value;s.urgent=$('setUrgent').checked;s.crm=$('setCrm').checked;
+ save();snap();render();
+}
+function roi(){
+ const v=i=>+$(i).value||0;RF.forEach(i=>st.roi[i]=$(i).value);
+ const inv=v('rLeads')*12*v('rInv')/100,won=inv*v('rWin')/100,rev=won*v('rAvg'),prof=rev*v('rMar')/100,cost=v('rCost')*12;
+ const g=n=>'£'+Math.round(n).toLocaleString('en-GB');
+ $('rProfit').textContent=g(prof);
+ $('rOut').innerHTML=[['Pricing invites a year',Math.round(inv)],['Jobs won a year',won.toFixed(1)],['Extra turnover a year',g(rev)],['Extra profit a year',g(prof)],...(cost?[['System cost a year',g(cost)],['Return on every £1 spent','£'+(prof/cost).toFixed(1)],['Jobs needed to cover a year\'s cost',(cost/(v('rAvg')*v('rMar')/100||1)).toFixed(1)]]:[['System cost','Enter a monthly cost to see the payback']])].map(([l,x])=>`<div><span>${l}</span><b>${x}</b></div>`).join('');
+}
+function ready(){
+ $('readyList').innerHTML=READY.map(([k,l])=>`<label><input type="checkbox" data-ready="${k}" ${st.ready.includes(k)?'checked':''}> ${esc(l)}</label>`).join('');
+ const n=st.ready.length;$('readyPct').textContent=`Paperwork ready: ${n} of ${READY.length}`;$('readyBar').style.width=(n/READY.length*100)+'%';
+}
+function leadWhy(p){const s=st.set,r=[];
+ if(p.dist>s.dist)r.push('too far');
+ if(!s.areas.includes(p.council))r.push(p.council+' is switched off');
+ if(!s.types.includes(p.cat))r.push((TYPES[p.cat]||p.cat).toLowerCase()+' are switched off');
+ if(!s[p.stg])r.push(p.stg==='site'?'already on site':p.stg==='mc'?'contractor already appointed':'early-stage leads are switched off');
+ return r}
+function feedWhy(f){const s=st.set,r=[];
+ if(f.refused)r.push('refused by the council');
+ if(f.sz<minLvl())r.push('below CBD\'s minimum job size');
+ if(f.dist>s.dist)r.push('too far');
+ if(!s.areas.includes(f.council))r.push(f.council+' is switched off');
+ if(f.cat!=='any'&&!s.types.includes(f.cat))r.push('job type switched off');
+ return r}
+function load(d){st=JSON.parse(JSON.stringify(DEF));try{const x=d&&d.set?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x)Object.assign(st,x,{set:Object.assign({},DEF.set,x.set)})}catch(_){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}}
+function mail(){
+ mailOpp();
+ $('mailList').innerHTML=visible().sort((a,b)=>b.score-a.score).slice(0,5).map(p=>`<div class="mrow"><div class="n">${p.score}</div><div><b>${esc(p.name)}</b><p>${esc(p.stage)} · ${esc(p.open?p.dev:p.mc)} · about ${p.dist} miles away</p></div></div>`).join('');
+}
+function mailOpp(){const e=$('mailOpp');if(e)e.innerHTML=`<p style="margin-top:18px"><b>Also this week:</b> ${O.filter(o=>o.kind!=='Coming up').map(o=>esc(o.title)+' ('+esc(o.kind.split(':')[0].toLowerCase())+')').join('; ')}.</p>`}
+const ORG=/^(Precis|Galliford|Bellway|Ebbsfleet|Hydrogen)/;
+let sc='mc',timer=null;
+const QF=['qProj','qType','qQty','qRate','qTest','qPre','qMar'];
+const RF=['rLeads','rInv','rWin','rAvg','rMar','rCost'];
+const KEY='cbdRadar1';
+const DEF={set:{dist:60,areas:Object.values(AREAS).flat(),types:['resi','fitout','refurb'],min:'5',early:true,mc:true,site:false,day:'Monday 7am',to:'office@cbd-electrics.example',urgent:true,crm:true,name:'The CBD Electrics team',phone:'Add CBD\'s number'},pipe:{},added:[],quote:{},ready:['niceic'],roi:{},inbound:[]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st;
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const snap=()=>window.claude?.hot?.snapshot?.(()=>st);
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=n=>{const d=today();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const now=()=>new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const minLvl=()=>({'0':0,'5':1,'20':2})[st.set.min];
+const VS={belgrove:'£10m+',ormside:'£0.7m–£1.1m',smithfield:'£3m–£6m',blackheath:'£200k–£320k',redlion:'£2.5m–£5m',northfleet:'£1m–£1.5m',ebbsfleet:'£10m+',spring:'Already let',margate:'Specialist'};
+const DAYS=[0,1,5,8,12];
+const STG=['Not contacted','Contacted','Replied','Quote sent','Won'];
+const IC={
+ week:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ follow:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+ auto:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ calls:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ quotes:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
+ pack:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ setup:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12"/>',
+ how:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',
+ filter:'<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+ inbox:'<path d="M4 4h16v16H4z"/><path d="M4 13h5l1 3h4l1-3h5"/>',
+ repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+ mail:'<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+ note:'<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'};
+const NAV=[['week','This week'],['find','Find work'],['follow','Follow-ups'],['calls','Calls'],['quotes','Quotes'],['pack','Get approved'],null,['how','How it works'],['setup','Settings'],['auto','Autopilot']];
+const TL={
+ ormside:[['Aug 2026','Public exhibition and design statement by Tailored Living Solutions'],['Sep 2026','Planning application submitted to Southwark (26/AP/2700)'],['14 Dec 2026','Approved unanimously by councillors'],['Now','No main contractor named. Developer choosing its team'],['Next','Main contractor appointed, then electrical package tendered']],
+ blackheath:[['Mar 2025','Planning application submitted by Acorn Property Group'],['Jan 2026','Deferred by Lewisham councillors'],['10 Dec 2026','Approved at the second committee'],['Now','No contractor named publicly'],['Next','Contractor appointed and packages tendered']],
+ smithfield:[['Jul 2026','Railpen wins planning consent for the retrofit'],['16 Dec 2026','Galliford Try picked as preferred contractor'],['Now','Galliford Try building its subcontractor list'],['Next','Electrical package tendered to approved firms']],
+ redlion:[['2026','Five contractors bid for the retrofit'],['Autumn 2026','Kier picked as preferred contractor'],['Now','Kier lining up packages'],['Next','Electrical package tendered']],
+ belgrove:[['Jul 2026','Shell and core finished. No working power yet'],['Dec 2026','Microsoft confirmed as the tenant. TP Bennett designing the interiors'],['Now','Fit-out contractor not named'],['Next','About 18 months of fit-out']],
+ ebbsfleet:[['2026','Ebbsfleet Central East formally approved (about 2,100 homes)'],['Nov 2026','New condition applications lodged (EDC/26/0188)'],['Now','Plots being prepared for developers'],['Next','Each plot\'s developer named. Each one becomes a new lead']],
+ northfleet:[['2026','Final phases approved by Ebbsfleet Development Corporation'],['Now','Bellway buying trades plot by plot'],['Next','Plots released to subcontractors in phases']]};
+const SOURCES=[['Council planning registers','Dartford, Gravesham, Ebbsfleet, Bexley, Medway, Thanet, Lewisham, Southwark, Greenwich'],['London planning data','All London boroughs through the GLA\'s Planning London Datahub'],['Public tenders','Find a Tender, Contracts Finder, Kent Business Portal'],['Trade news','Contract awards and contractor appointments'],['Companies House','New project companies, directors and filings'],['Contractor websites','Subcontractor recruitment and approved-list pages']];
+const AUTO=[
+ ['scan','Nightly search','Reads every source listed at the bottom of this page at 2am and finds anything new since yesterday.','Ran at 02:00 today · 2,316 records read, 19 kept',false],
+ ['score','Score and sort','Scores each new job out of 100, finds the decision-maker and adds the good ones to your follow-ups.','7 projects added this week',false],
+ ['intro','Intro emails','Writes and sends the first email to each new lead from your email address, signed by you.','5 sent this week',true],
+ ['seq','Follow-up emails','Sends the day 5 and day 12 emails. Stops the moment someone replies.','3 scheduled for next week',true],
+ ['callrem','Call reminders','Texts you at 7:30am on the day a call is due, with the number, who to ask for and the script.','2 due on Monday',false],
+ ['reply','Reply watch','Watches your inbox. When a lead replies, it moves them to Replied and texts you.','Watching 7 conversations',false],
+ ['qchase','Quote chasers','Chases every quote on day 2, 7 and 14, then asks you to phone if there\'s no answer.','Ready for your first quote',true],
+ ['phone','Missed-call assistant','Answers when you can\'t, writes up the call in your Calls page and texts you the details.','3 calls answered this week',false],
+ ['weekly','Weekly summary','Sends your best new jobs and what\'s due, every Monday at 7am.','Next: Monday 7am',false],
+ ['expiry','Paperwork reminders','Reminds you a month before insurance, NICEIC or Constructionline renewals run out.','Nothing due in the next 60 days',false]];
+const LOG=[['02:00','Nightly search started on 14 sources'],['02:06','Read 2,316 new planning records, tenders and news items'],['02:09','Kept 19 that match CBD. Threw out 2,297 (too small, too far, refused or wrong trade)'],['02:11','Matched 78–94 Ormside Street to Tailored Living Solutions. Found the Managing Director at Companies House'],['02:12','Scored Blackheath Station car park 97/100. Text alert queued for 7am'],['07:00','Weekly summary email sent to the office'],['07:30','Call reminder texted: Bellway Kent buyer, Northfleet Harbour Village'],['09:14','Intro email sent to Acorn Property Group, signed by you'],['14:14','Missed call answered: site manager, 12 flats in Swanscombe. Callback booked for 8am tomorrow']];
+const CI={
+ mc:{when:'Today, 2:14pm',who:'Dan Mercer, site manager',co:'Harbourside Build',tel:'07700 900481',id:[['Name','Dan Mercer'],['Role','Site manager, Harbourside Build Ltd'],['Mobile','07700 900481'],['Email','dan.mercer@harbourside-build.co.uk'],['Site address','Kestrel Wharf, Wharf Road, Swanscombe DA10'],['Best time to call','Before 8am or after 4pm']],tag:['New job','ok'],reason:'Wants a price for the full electrical package on 12 new flats in Swanscombe.',facts:[['Job','First and second fix, 12 flats, plus landlord supply and communal lighting'],['Distance','About 2 miles from Greenhithe'],['Price needed by','15 January'],['Starts','March'],['Drawings','Ready. He\'s emailing them to the office']],next:'Callback booked: tomorrow at 8:00am'},
+ ll:{when:'Thursday, 11:40am',who:'Priya Shah, landlord',co:'3 rented flats in Dartford',tel:'07700 900237',id:[['Name','Priya Shah'],['Role','Private landlord'],['Mobile','07700 900237'],['Email','priya@shahlettings.co.uk'],['Property address','Flats 1, 2 and 4, 27 Orchard Rise, Dartford DA1'],['Best time to call','Weekday mornings']],tag:['New enquiry','ok'],reason:'Needs electrical safety reports (EICRs) on three rental flats before new tenants move in.',facts:[['Job','3 EICRs, likely some remedial work after'],['Access','Flats 1 and 2 empty. Flat 4 tenanted until the end of the month'],['Needed by','Within 2 weeks']],next:'Provisional visit: next Wednesday morning. Office to confirm the price'},
+ em:{when:'Friday, 9:06pm',who:'Tom Hadley, homeowner',co:'Greenhithe, DA9',tel:'07700 900815',id:[['Name','Tom Hadley'],['Role','Homeowner'],['Mobile','07700 900815'],['Email','Not taken (emergency call)'],['Home address','9 Larkfield Close, Greenhithe DA9'],['Best time to call','Any time. Check the outcome on Monday']],tag:['Emergency','warn'],reason:'Burning smell from the fuse box and kitchen sockets dead.',facts:[['Safety','Told not to touch the fuse box. Caller switched off at the main switch. Nobody hurt'],['Handled','Put straight through to the on-call electrician']],next:'Passed to on-call. Check the outcome Monday'}};
+let view='week',seg='projects',area='all',sort='score',showOut=false,cur=null,pi=0,qt='flat',dialT=null,dialSec=0,dialCtx=null,playT=null;
+
+function navHTML(){return NAV.map(n=>n?`<button class="nv" data-go="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span>${n[1]}</span><b class="bd" data-bd="${n[0]}"></b></button>`:'<hr>').join('')+'<p class="side-foot">Built by Whetora AI Systems. Demo with real public data, checked 20 Dec 2026.</p>'}
+function visible(){return P.filter(p=>!leadWhy(p).length)}
+const pp=id=>{const x=Object.assign({s:0,k:0},st.pipe[id]);if(x.s>=1&&!x.k)x.k=1;return x};
+function named(id){const c=CT[id];return c&&c.who&&c.who[0]&&!ORG.test(c.who[0][0])?c.who[0][0]:''}
+function org(p){return p.open?p.dev.split(' (')[0]:p.mc.split(' (')[0]}
+function scoreAll(){P.forEach(p=>{const c=CT[p.id]||{};
+ const t={early:30,mc:24,site:6}[p.stg]||10,f={resi:25,fitout:20,refurb:18,industrial:6}[p.cat]||10,d=Math.max(0,Math.round(20-p.dist*.3)),
+ w=named(p.id)&&c.tel?15:c.tel&&c.email?12:c.tel?9:4,z=p.mid>0?10:/section/.test(p.val)?5:3;
+ p.sb=[['How early it is',t,30],['Fits CBD\'s work',f,25],['Distance from Greenhithe',d,20],['Way in (contact found)',w,15],['Right size for CBD',z,10]];p.score=t+f+d+w+z})}
+function log(id,txt){st.act=st.act||{};(st.act[id]=st.act[id]||[]).unshift([now(),txt])}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600)}
+
+// what comes next for a lead
+function nextStep(id){const x=pp(id);
+ if(x.s===0)return {t:'Send the intro email',d:'Today',kind:'Email',step:0};
+ if(x.s===1){if(x.k<5)return {t:SEQ[x.k][2],d:x.d||'Today',kind:SEQ[x.k][1],step:x.k};return {t:'Ring once more to check in',d:x.d||'Today',kind:'Call',step:4}}
+ if(x.s===2)return {t:'Send the quote',d:x.d||'Today',kind:'Quote'};
+ if(x.s===3)return {t:'Chase the quote',d:x.d||'Today',kind:'Chase'};
+ return {t:'Job won',d:'',kind:'Won'}}
+function advance(id){const x=Object.assign({s:0,k:0},st.pipe[id]);
+ if(x.s===0){x.s=1;x.k=1;x.d=addDays(DAYS[1])}
+ else if(x.s===1){if(x.k<5){x.k++;x.d=x.k<5?addDays(DAYS[x.k]-DAYS[x.k-1]):addDays(3)}else x.d=addDays(5)}
+ else if(x.s===2){x.s=3;x.d=addDays(2)}
+ else if(x.s===3){x.s=4;x.d=''}
+ st.pipe[id]=x}
+function setStage(id,s){const x=Object.assign({s:0,k:0},st.pipe[id]);x.s=s;x.d=s===2?addDays(3):s===3?addDays(2):x.d;if(s===1&&!x.k){x.k=1;x.d=addDays(1)}st.pipe[id]=x}
+function store(){save();snap();refresh()}
+
+// send an email step (demo)
+function sendEmail(id,step){const p=P.find(x=>x.id===id),c=CT[id]||{};if(!p)return;
+ if(!c.email){toast('No published email yet. Get one on the first call.');return}
+ const x=pp(id),lbl=SEQ[step][2];
+ log(id,`${lbl} sent to ${c.email}`);
+ if((x.s===0&&step===0)||(x.s===1&&x.k===step))advance(id);
+ store();toast(`Sent from ${st.set.to} to ${c.email}. It's in your Sent folder too.`)}
+
+function items(){
+ const a=(st.set.crm?visible():[]).map(p=>({id:p.id,name:p.name,sub:org(p)+(CT[p.id]&&CT[p.id].tel?' · '+CT[p.id].tel:''),lead:true}));
+ const tracked=P.filter(p=>st.pipe[p.id]&&!a.some(x=>x.id===p.id)).map(p=>({id:p.id,name:p.name,sub:org(p),lead:true}));
+ const inb=(st.inbound||[]).map(k=>({id:'in-'+k,name:CI[k].co+': '+CI[k].who,sub:'From a call your assistant answered · '+CI[k].tel+' · '+CI[k].id[4][1],call:k}));
+ const fe=st.added.map(id=>F.find(f=>f.id===id)).filter(Boolean).map(f=>({id:f.id,name:/^Site of/.test(f.site)?f.what.split(' (')[0]:f.site,sub:f.council+' · planning ref '+f.ref}));
+ return [...inb,...a,...tracked,...fe];
+}
+function row(p){const x=pp(p.id);return `<button class="lrow" data-lead="${p.id}"><span class="scr" style="--s:${p.score}" aria-label="Fit score ${p.score}"><i>${p.score}</i></span>
+ <span class="lt"><b>${esc(p.name)}</b><span>${esc(p.place)} · ${p.dist} miles away · ${esc(p.type)}</span>
+ <span class="pills"><i class="pill">${esc(p.stage)}</i>${p.open?'<i class="pill ok">No contractor yet</i>':'<i class="pill warn">Contractor named</i>'}${x.s?`<i class="pill grey">${STG[x.s]}</i>`:''}</span></span>
+ <span class="lv"><small>Electrical work</small>${esc(VS[p.id])}</span><span class="chev" aria-hidden="true">›</span></button>`}
+function sorted(list){return [...list].sort(sort==='dist'?(a,b)=>a.dist-b.dist:sort==='new'?(a,b)=>b.date.localeCompare(a.date):(a,b)=>b.score-a.score)}
+
+function week(){
+ const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+". Here's your week.";
+ const vis=visible(),due=items().filter(i=>{const s=pp(i.id).s;return s>0&&s<4}).length,tv=vis.reduce((a,p)=>a+p.mid,0);
+ $('weekStatus').innerHTML=`<span class="dot" aria-hidden="true"></span><b>Running in the background</b><span>Last search: today at 02:00 · 14 sources · 2,316 records read · 19 kept for CBD</span><button data-go="auto">See what it did</button>`;
+ $('weekTiles').innerHTML=[[vis.length,'new projects for CBD'],[O.length,'tenders and openings'],['£'+(tv/1e6).toFixed(1)+'m','electrical work within reach'],[due,'follow-ups on the go']].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+ const todo=[];
+ [...vis].filter(p=>p.mid>0&&named(p.id)).sort((a,b)=>b.score-a.score).concat(sorted(vis).filter(p=>p.mid>0&&!named(p.id))).slice(0,2).forEach(p=>{const n=named(p.id),x=pp(p.id);todo.push({done:x.s>0,t:`Contact ${n||org(p)} about ${p.name.split(',')[0]}`,s:`${p.stage}. ${p.open?'No contractor named yet.':'Contractor just appointed.'}`,a:`data-lead="${p.id}"`})});
+ todo.push({t:'Apply to join Bakers of Danbury\'s subcontractor network',s:'Recruiting electrical subcontractors across Kent now.',a:'data-seg-go="tenders"'});
+ todo.push({t:'Kings Hall, Herne Bay: £2.0m refurbishment tender',s:'Questions close 15 Jan, tenders close 22 Jan.',a:'data-seg-go="tenders"'});
+ $('todo').innerHTML=todo.map((t,i)=>`<li><span class="n ${t.done?'done':''}">${t.done?'✓':i+1}</span><div><b>${esc(t.t)}</b><p>${esc(t.done?'Started. Next step is in your follow-ups.':t.s)}</p></div><button ${t.a}>Open</button></li>`).join('');
+ const calls=Object.keys(CI).length;$('weekCalls').innerHTML=`<p style="margin:0 0 12px">${calls} calls answered while you were on site. Each one is written up for you: who rang, why, and what happens next.</p>${Object.entries(CI).map(([k,c])=>`<div class="mini"><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <b>${esc(c.co)}</b><span>${esc(c.when)}</span></div>`).join('')}<button data-go="calls" style="margin-top:12px">Open the call log</button>`;
+ $('weekRows').innerHTML=sorted(vis).slice(0,3).map(row).join('');
+}
+
+function find(){
+ document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.seg===seg));
+ $('segProjects').hidden=seg!=='projects';$('segTenders').hidden=seg!=='tenders';$('segCouncil').hidden=seg!=='council';
+ const vis=visible(),hid=P.filter(p=>leadWhy(p).length),r=sorted(vis.filter(p=>area==='all'||p.area===area));
+ $('projRows').innerHTML=r.map(row).join('')||'<p>No projects match. Widen your settings.</p>';
+ $('hiddenNote').textContent=hid.length?`${hid.length} more found but hidden by your settings: `+hid.map(p=>p.name.split(',')[0]+' ('+leadWhy(p)[0]+')').join('; ')+'.':'';
+ $('oppList').innerHTML=O.map(o=>`<div class="card opp"><span class="pill ${o.kind==='Open tender'||o.kind==='Recruiting now'?'ok':o.kind==='Coming up'?'':'warn'}">${esc(o.kind)}</span><h3>${esc(o.title)}</h3><div class="meta">${esc(o.buyer)} · ${esc(o.value)}</div><p><b>When:</b> ${esc(o.dates)}</p>${OC[o.id]?`<p><b>Contact:</b> ${[OC[o.id].tel,OC[o.id].email].filter(Boolean).map(esc).join(' · ')}</p>`:''}<p>${esc(o.play)}</p><div class="dacts">${OC[o.id]&&OC[o.id].tel?`<button data-dial="${esc(OC[o.id].tel)}" data-dname="${esc(o.buyer)}">Call</button>`:''}<a href="${o.src}" target="_blank" rel="noopener">Read the notice</a></div></div>`).join('');
+ const rows=F.map(f=>({f,why:feedWhy(f)})).filter(x=>showOut||!x.why.length);
+ $('feed').innerHTML=rows.map(({f,why})=>{const inP=st.added.includes(f.id);return `<div class="card fc ${why.length?'out':''}"><span class="ref">${esc(f.council)} · ${esc(f.ref)}</span><span>${esc(f.what)}</span><span class="meta" style="margin:0">${esc(f.site)} · about ${f.dist} miles away · ${esc(f.status)}</span>${f.sig&&!why.length?`<span class="sig">Why it matters: ${esc(f.sig)}</span>`:''}<div class="dacts">${why.length?`<span class="pill grey">Filtered out: ${esc(why.join(', '))}</span>`:inP?'<span class="pill ok">In your follow-ups</span>':`<button data-add="${f.id}">Add to follow-ups</button>`}<a href="${f.src}" target="_blank" rel="noopener" style="font-size:14px">Register listing</a></div></div>`}).join('');
+ $('fToggle').textContent=showOut?'Hide what was filtered out':'Show what was filtered out';$('fToggle').setAttribute('aria-pressed',showOut);
+}
+
+function follow(){
+ const it=items();
+ $('stages').innerHTML=STG.map((n,i)=>`<div><b>${it.filter(x=>pp(x.id).s===i).length}</b><span>${n}</span></div>`).join('');
+ const ord=[1,2,3,0,4];
+ $('fuList').innerHTML=[...it].sort((a,b)=>ord.indexOf(pp(a.id).s)-ord.indexOf(pp(b.id).s)).map(x=>{const s=pp(x.id).s,n=nextStep(x.id),c=CT[x.id]||{};
+  let main='';
+  if(s<4){if(x.lead&&n.kind==='Email')main=c.email?`<button class="pri" data-send="${x.id}" data-step="${n.step}">Send ${n.step===0?'intro email':'email'}</button>`:`<button class="pri" data-lead="${x.id}">Get their email</button>`;
+   else if(n.kind==='Call')main=x.lead?`<button class="pri" data-dial-lead="${x.id}">Call now</button>`:`<button class="pri" data-done="${x.id}">Done</button>`;
+   else if(n.kind==='Quote')main=`<button class="pri" data-quote="${x.id}">Write the quote</button>`;
+   else if(n.kind==='Chase')main=`<button data-chase="${x.id}">Send chaser</button><button class="pri" data-done="${x.id}">Won it</button>`;
+   else main=`<button class="pri" data-done="${x.id}">Done</button>`}
+  if(!x.lead&&s===0)main=`<button class="pri" data-done="${x.id}">Mark contacted</button>`;
+  if(x.call&&s===2)main=`<button data-dial="${esc(CI[x.call].tel)}" data-dname="${esc(CI[x.call].who)}">Call back</button><button class="pri" data-quote="${x.id}">Write the quote</button>`;
+  return `<div class="fu"><div><b>${esc(x.name)}</b> <i class="pill ${s===4?'ok':s?'':'grey'}">${STG[s]}</i><div class="sub">${esc(x.sub)}</div><div class="nx">${s<4?`Next: <strong>${esc(n.t)}</strong>${n.d?' · '+esc(n.d):''}`:'Job won'}</div></div>
+  <div class="btns">${x.lead?`<button data-lead="${x.id}">Open</button>`:''}${s===1?`<button data-stage="${x.id}" data-to="2">They replied</button>`:''}${main}</div></div>`}).join('');
+}
+
+// calls log
+function callsView(){
+ $('callList').innerHTML=Object.entries(CI).map(([k,c])=>{const added=(st.inbound||[]).includes(k);return `<div class="card call">
+  <div class="chd"><div><i class="pill ${c.tag[1]}">${esc(c.tag[0])}</i> <span class="meta">${esc(c.when)} · answered by your assistant</span><h3>${esc(c.who)} · ${esc(c.co)}</h3></div><a class="tel" href="tel:${c.tel.replace(/\s/g,'')}">${esc(c.tel)}</a></div>
+  <p class="reason">${esc(c.reason)}</p>
+  <div class="idbox"><span class="flabel">Details taken by your assistant</span><dl>${c.id.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${a==='Mobile'?`<a href="tel:${b.replace(/\s/g,'')}">${esc(b)}</a>`:a==='Email'&&b.includes('@')?`<a href="mailto:${esc(b)}">${esc(b)}</a>`:esc(b)}</dd></div>`).join('')}</dl></div>
+  <span class="flabel">About the job</span>
+  <dl class="cf">${c.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  <p class="nextline"><b>Next:</b> ${esc(c.next)}</p>
+  <div class="dacts"><button class="pri" data-dial="${esc(c.tel)}" data-dname="${esc(c.who)}">Call back</button>${k!=='em'?(added?'<span class="pill ok">In your follow-ups</span>':`<button data-inb="${k}">Add to follow-ups</button>`):''}<button data-play="${k}">Play the call</button></div>
+  <div class="convo" id="cv-${k}" hidden></div></div>`}).join('');
+}
+function stopPlay(){clearTimeout(playT);playT=null}
+function playCall(k){stopPlay();const box=$('cv-'+k),m=CALLS[k].m;box.hidden=false;box.innerHTML='';let i=0;const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const stepf=()=>{if(i<m.length){box.insertAdjacentHTML('beforeend',`<div class="msg ${m[i][0]}"><small>${m[i][0]==='ai'?'Your assistant':'Caller'}</small>${esc(m[i][1])}</div>`);i++;playT=setTimeout(stepf,fast?0:Math.min(2400,600+m[i-1][1].length*20))}};stepf()}
+
+// quotes
+const QT={flat:['Flats or studios','per unit'],plot:['New-build houses','per house'],cat:['Office or shop fit-out','per m²'],ref:['Commercial refurb','per m²']};
+function qOptions(){const it=items();$('qFor').innerHTML=it.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
+function quoteCalc(){
+ const v=i=>+$(i).value||0,q=v('qQty'),r=v('qRate'),base=q*r,test=base*v('qTest')/100,pre=base*v('qPre')/100,sub=base+test+pre,mar=sub*v('qMar')/100,tot=sub+mar;
+ document.querySelectorAll('[data-qt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qt===qt));
+ $('qUnit').textContent={flat:'How many flats or studios?',plot:'How many houses?',cat:'How many square metres?',ref:'How many square metres?'}[qt];
+ $('qTotal').textContent=gbp(tot);
+ $('qTable').innerHTML=[[`Installation: ${q.toLocaleString('en-GB')} × ${gbp(r)}`,base],['Testing, certification and handover',test],['Prelims (site setup, access, waste)',pre],['Overheads and margin',mar]].map(([l,x])=>`<tr><td>${l}</td><td>${gbp(x)}</td></tr>`).join('');
+ st.quote={qt,qQty:$('qQty').value,qRate:$('qRate').value,qTest:$('qTest').value,qPre:$('qPre').value,qMar:$('qMar').value,qFor:$('qFor').value};
+ const qs=st.quotes||[];
+ $('qList').innerHTML=qs.length?qs.map(x=>`<div class="qrow"><div><b>${esc(x.name)}</b><span>${esc(x.date)} · ${gbp(x.total)}</span></div><i class="pill ${x.won?'ok':''}">${x.won?'Won':'Chaser due '+esc(x.chase)}</i></div>`).join(''):'<p class="meta" style="margin:0">No quotes sent yet. Your first one will show here with its chaser dates.</p>';
+ return tot}
+function sendQuote(){const id=$('qFor').value,it=items().find(x=>x.id===id),tot=quoteCalc();if(!it)return;
+ st.quotes=st.quotes||[];st.quotes.unshift({id,name:it.name,total:tot,date:now(),chase:addDays(2)});
+ setStage(id,3);log(id,`Quote sent: ${gbp(tot)}`);store();quoteCalc();
+ const c=CT[id]||{};toast(`Quote sent${c.email?' to '+c.email:''}. Chasers set for day 2, 7 and 14.`)}
+
+// dialler
+function openDial(num,name,id){dialCtx={num,name,id};$('dlName').textContent=name||'New call';$('dlNum').value=num||'';$('dlPad').hidden=false;$('dlLive').hidden=true;$('dlAfter').hidden=true;
+ const p=id&&P.find(x=>x.id===id);$('dlScript').textContent=p?call(p,(pp(id).k||1)>=3?2:1):'Introduce yourself, say why you\'re calling, and agree the next step.';$('dial').showModal()}
+function startCall(){if(!$('dlNum').value.trim())return;$('dlPad').hidden=true;$('dlLive').hidden=false;dialSec=0;$('dlState').textContent='Calling '+$('dlNum').value+'…';
+ clearInterval(dialT);dialT=setInterval(()=>{dialSec++;if(dialSec===3)$('dlState').textContent='Connected';$('dlTime').textContent=String(Math.floor(dialSec/60)).padStart(2,'0')+':'+String(dialSec%60).padStart(2,'0')},1000)}
+function endCall(){clearInterval(dialT);$('dlLive').hidden=true;$('dlAfter').hidden=false;document.querySelectorAll('[data-out]').forEach(b=>b.setAttribute('aria-pressed','false'));$('dlNote').value=''}
+function saveCall(){const o=document.querySelector('[data-out][aria-pressed=true]');const out=o?o.dataset.out:'Call made',note=$('dlNote').value.trim(),id=dialCtx&&dialCtx.id;
+ if(id){log(id,`Call: ${out}${note?'. '+note:''}`);const x=pp(id),n=nextStep(id);if(x.s===1&&n.kind==='Call')advance(id);if(out==='Spoke to them, they\'re interested')setStage(id,2);store()}
+ $('dial').close();toast(id?'Call logged and your next step is scheduled.':'Call logged.')}
+
+function autoView(){st.auto=st.auto||{};
+ $('autoList').innerHTML=AUTO.map(([k,n,d,s,can])=>{const a=Object.assign({on:true,mode:'ask'},st.auto[k]);return `<div class="auto ${a.on?'':'off'}"><div><b>${esc(n)}</b><p>${esc(d)}</p><span class="astat">${a.on?esc(s):'Paused'}</span></div><div class="actl">${can?`<select data-amode="${k}" aria-label="${esc(n)}: how it sends" ${a.on?'':'disabled'}><option value="ask" ${a.mode==='ask'?'selected':''}>Ask me first</option><option value="auto" ${a.mode==='auto'?'selected':''}>Send automatically</option></select>`:''}<label class="sw"><input type="checkbox" data-aon="${k}" ${a.on?'checked':''}><span>${a.on?'On':'Off'}</span></label></div></div>`}).join('');
+ $('srcList').innerHTML=SOURCES.map(([n,d])=>`<li><b>${esc(n)}</b><span>${esc(d)}</span><i class="pill ok">Checked 02:00</i></li>`).join('');
+ $('logList').innerHTML=LOG.map(([t,x])=>`<li><time>${t}</time><span>${esc(x)}</span></li>`).join('');
+ const on=AUTO.filter(([k])=>Object.assign({on:true},st.auto[k]).on).length;$('autoCount').textContent=`${on} of ${AUTO.length} automations running`}
+
+function badges(){const due=items().filter(i=>{const s=pp(i.id).s;return s>0&&s<4}).length;
+ document.querySelectorAll('[data-bd=follow]').forEach(b=>b.textContent=due||'');
+ document.querySelectorAll('[data-bd=find]').forEach(b=>b.textContent=visible().length);
+ document.querySelectorAll('[data-bd=calls]').forEach(b=>b.textContent=Object.keys(CI).length)}
+function refresh(){badges();if(view==='week')week();if(view==='find')find();if(view==='follow')follow();if(view==='auto')autoView();if(view==='calls')callsView();if(view==='quotes'){qOptions();if(st.quote&&st.quote.qFor)$('qFor').value=st.quote.qFor;quoteCalc()}if(cur&&$('det').open)openLead(cur.id,true)}
+function render(){refresh();mail()}
+function go(v){view=v;document.querySelectorAll('.nv').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));
+ document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+ if($('drawer').open)$('drawer').close();if($('det').open)$('det').close();
+ stopPlay();if(v==='how'){roi();mail()}if(v==='pack')ready();
+ refresh();scrollTo(0,0)}
+
+function openLead(id,keep){const p=P.find(x=>x.id===id);if(!p)return;cur=p;const c=CT[id]||{},x=pp(id);
+ if(!keep)pi=x.s===1?Math.min(x.k,4):0;
+ $('dName').textContent=p.name;$('dSub').textContent=`${p.place} · about ${p.dist} miles from Greenhithe · fit score ${p.score}`;
+ const who=(c.who||[]).map(([n,r,u])=>`<div class="who"><b>${esc(n)}</b><span class="role">${esc(r)} · <a href="${u}" target="_blank" rel="noopener">where this is from</a></span></div>`).join('');
+ const k=x.s>=1?x.k:0,acts=(st.act&&st.act[id])||[];
+ $('dBody').innerHTML=`
+ <div class="pills"><i class="pill">${esc(p.stage)}</i>${p.open?'<i class="pill ok">No contractor yet: get in first</i>':'<i class="pill warn">Contractor named: go for the electrical package</i>'}<i class="pill grey">${STG[x.s]}</i></div>
+ ${c.tel||who?`<div class="card"><h2>Who to contact</h2>${who}<div class="contact">${c.tel?`<button class="cbtn" data-dial-lead="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.calls}</svg>${esc(c.tel)}<span>Call through the Radar</span></button>`:''}${c.email?`<button class="cbtn" data-pi-go="0"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.mail}</svg>${esc(c.email)}<span>Email</span></button>`:''}</div>${c.addr?`<p class="note" style="margin:0 0 10px">Office: ${esc(c.addr)}${c.reg?' · '+(c.regUrl?`<a href="${c.regUrl}" target="_blank" rel="noopener">${esc(c.reg)}</a>`:esc(c.reg)):''}</p>`:''}${c.tip?`<p class="tip"><b>Before you call:</b> ${esc(c.tip)}</p>`:''}</div>`:''}
+ <div class="card"><h2>At a glance</h2><div class="facts"><div><span>Developer or client</span>${esc(p.dev)}</div><div><span>Main contractor</span>${esc(p.mc)}</div><div><span>Size</span>${esc(p.size)}</div><div><span>Electrical work (rough)</span>${esc(p.val)}</div></div><p class="why" style="margin-top:14px">${esc(p.why)}</p><p class="note" style="margin-top:8px"><a href="${p.src}" target="_blank" rel="noopener">Source: ${esc(p.srcN)}</a></p></div>
+ <div class="card" id="planCard"><h2>Your 12-day plan</h2><div class="plan">${SEQ.map(([d,t,l],j)=>`<button class="pstep ${j<k?'done':j===k&&x.s<2?'next':''}" data-pi="${j}" aria-pressed="${j===pi}"><i>${j<k?'✓':j+1}</i><span><b>${esc(l)}</b><br><small>${d} · ${t}</small></span><small>${j<k?'Done':j===k&&x.s<2?'Next':''}</small></button>`).join('')}</div>
+ <pre id="pText"></pre><div class="dacts" style="margin-top:10px" id="pActs"></div></div>
+ <div class="card"><h2>Why it scored ${p.score}</h2><div class="sbars">${p.sb.map(([l,v,m])=>`<div class="sbar"><span>${esc(l)}</span><span class="track"><i style="width:${v/m*100}%"></i></span><b>${v}/${m}</b></div>`).join('')}</div></div>
+ ${TL[id]?`<div class="card"><h2>Project timeline</h2><ol class="tl">${TL[id].map(([d,t])=>`<li class="${d==='Now'?'now':d==='Next'?'nx':''}"><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`:''}
+ <div class="card"><h2>History and notes</h2><div class="pair2"><textarea id="noteIn" rows="2" placeholder="Add a note, like who you spoke to or what they said"></textarea><button data-note="${id}">Save note</button></div><ol class="hist">${acts.map(([t,a])=>`<li><time>${esc(t)}</time><span>${esc(a)}</span></li>`).join('')||'<li><span class="meta">Nothing yet. Emails, calls and notes will show here.</span></li>'}</ol></div>
+ <div class="dacts">${x.s===1?`<button data-stage="${id}" data-to="2">They replied</button>`:''}<button data-quote="${id}">Write a quote</button></div>`;
+ planText();
+ if(!keep&&!$('det').open)$('det').showModal()}
+function planText(){const p=cur,c=CT[p.id]||{},t=SEQ[pi][1],x=pp(p.id);
+ const head=t==='Call'?(c.tel?`Ring: ${c.tel}\n\n`:'No published number yet. Ask the switchboard.\n\n'):(c.email?`To: ${c.email}${named(p.id)?' (for the attention of '+named(p.id)+')':''}\nFrom: ${st.set.to}\n\n`:'No published email yet. Get one on the first call.\n\n');
+ $('pText').textContent=head+(t==='Call'?call(p,pi===1?1:2):email(p,[0,0,1,0,2][pi]));
+ document.querySelectorAll('.pstep').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pi===pi));
+ const done=(x.s>=1&&pi<x.k);
+ $('pActs').innerHTML=(t==='Call'?(c.tel?`<button class="pri" data-dial-lead="${p.id}">Call now</button>`:''):(c.email?`<button class="pri" data-send="${p.id}" data-step="${pi}">${done?'Send again':'Send now'}</button>`:''))+`<button id="pCopy">Copy</button><span class="note" id="pMsg" style="margin:0"></span>`}
+
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);msg.textContent='Copied'}catch(_){msg.textContent='Copy is blocked here. Select the text instead.'}}
+
+function flow(){$('flow').innerHTML=[
+ ['radar','Watch','Every night it reads council planning registers, contractor news, public tenders, contract awards and contractors advertising for subcontractors.'],
+ ['filter','Filter','It throws out anything CBD wouldn\'t want: loft conversions, refusals, jobs too small or too far away.'],
+ ['person','Find the person','It names the developer and main contractor, the decision-maker, and their published phone and email.'],
+ ['gauge','Score','Each job gets a score out of 100 for timing, fit, distance, contact found and size, so the best ones are always first.'],
+ ['inbox','Deliver','The best jobs land in your inbox and on This week. Anything scoring 90 or more is texted to you straight away.'],
+ ['repeat','Follow up','Every lead gets a 12-day plan: 3 emails sent from your address and 2 calls with scripts. Replies stop it automatically.'],
+ ['calls','Answer every call','When you can\'t pick up, your assistant answers, writes the call up and texts you. Emergencies go to the on-call mobile.'],
+ ['quotes','Quote and chase','Price from your saved rates in a minute. Every quote is chased on day 2, 7 and 14 until you hear back.'],
+ ['pack','Get approved','It tracks what each contractor needs and keeps your paperwork ready, so you\'re on their list before the work goes out.']
+].map(([ic,h,t],i)=>`<li><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg></span><div><i>Step ${i+1}</i><b>${h}</b><span>${t}</span></div></li>`).join('')}
+
+function boot(d){
+ load(d);scoreAll();st.act=st.act||{};st.quotes=st.quotes||[];
+ if(!st.set.to||/example$/.test(st.set.to))st.set.to='office@cbdelectrics.co.uk';
+ $('side').innerHTML=navHTML();$('drawerNav').innerHTML=navHTML();
+ const q=st.quote||{};if(q.qt)qt=q.qt;['qQty','qRate','qTest','qPre','qMar'].forEach(i=>{if(q[i]!=null)$(i).value=q[i]});
+ RF.forEach(i=>{if(st.roi[i]!=null)$(i).value=st.roi[i]});
+ settingsUI();flow();roi();ready();
+ $('mcList').innerHTML=MC.map(x=>`<div class="mcr"><b>${esc(x.n)}</b> <span class="note">· ${esc(x.in)}</span><p>${esc(x.ask)}</p>${MCT[x.n]?`<p><b>${esc(MCT[x.n])}</b></p>`:''}<a href="${x.src}" target="_blank" rel="noopener" style="font-size:14px">How to join their approved list</a></div>`).join('');
+ go('week');
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-go]');if(!t)return;const D=t.dataset;
+ if(D.go){go(D.go);return}
+ if(D.segGo){seg=D.segGo;go('find');return}
+ if(D.dialLead){const id=D.dialLead,c=CT[id]||{};openDial(c.tel,named(id)||org(P.find(x=>x.id===id)),id);return}
+ if(D.dial){openDial(D.dial,D.dname);return}
+ if(D.lead){openLead(D.lead);return}
+ if(D.send){sendEmail(D.send,+D.step);if($('det').open&&cur&&cur.id===D.send){const x=pp(cur.id);pi=x.s===1?Math.min(x.k,4):pi;openLead(cur.id,true)}return}
+ if(D.chase){log(D.chase,'Quote chaser sent');store();toast('Chaser sent. The next one is scheduled.');return}
+ if(D.done){advance(D.done);if(D.done.startsWith('in-')||!P.some(p=>p.id===D.done))log(D.done,'Marked done');store();return}
+ if(D.stage){setStage(D.stage,+D.to);log(D.stage,'They replied');store();toast('Moved to Replied. Next step: send the quote.');return}
+ if(D.quote){if($('det').open)$('det').close();go('quotes');qOptions();$('qFor').value=D.quote;const p=P.find(x=>x.id===D.quote);if(p){qt=/retrofit|refurb/i.test(p.type)?'ref':/office|industrial/i.test(p.type)?'cat':/co-living/i.test(p.type)?'flat':'plot';$('qRate').value=T[qt].r}quoteCalc();return}
+ if(D.piGo!=null){pi=+D.piGo;planText();$('planCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(D.pi!=null&&t.classList.contains('pstep')){pi=+D.pi;planText();return}
+ if(D.note){const v=$('noteIn').value.trim();if(v){log(D.note,'Note: '+v);store()}return}
+ if(D.seg){seg=D.seg;find();return}
+ if(D.add){st.added.push(D.add);store();return}
+ if(D.inb){st.inbound=st.inbound||[];if(!st.inbound.includes(D.inb)){st.inbound.push(D.inb);st.pipe['in-'+D.inb]={s:2,k:5,d:addDays(1)}}store();toast('Added to your follow-ups.');return}
+ if(D.play){playCall(D.play);return}
+ if(D.qt){qt=D.qt;$('qRate').value=T[qt].r;quoteCalc();save();snap();return}
+ if(D.key){$('dlNum').value+=D.key;return}
+ if(D.out){document.querySelectorAll('[data-out]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+});
+$('menuBtn').addEventListener('click',()=>$('drawer').showModal());
+$('drawerClose').addEventListener('click',()=>$('drawer').close());
+$('dClose').addEventListener('click',()=>$('det').close());
+$('det').addEventListener('click',e=>{if(e.target===$('det'))$('det').close();if(e.target.id==='pCopy')copy($('pText').textContent,$('pMsg'))});
+$('drawer').addEventListener('click',e=>{if(e.target===$('drawer'))$('drawer').close()});
+$('areaSel').addEventListener('change',e=>{area=e.target.value;find()});
+$('sortSel').addEventListener('change',e=>{sort=e.target.value;find()});
+$('fToggle').addEventListener('click',()=>{showOut=!showOut;find()});
+$('pReset').addEventListener('click',()=>{st.pipe={};st.added=[];st.inbound=[];st.auto={};st.act={};st.quotes=[];store();toast('Demo reset.')});
+['qQty','qRate','qTest','qPre','qMar','qFor'].forEach(i=>$(i).addEventListener('input',()=>{quoteCalc();save();snap()}));
+$('qFor').addEventListener('change',()=>{quoteCalc();save();snap()});
+$('qSend').addEventListener('click',sendQuote);
+$('qCopy').addEventListener('click',()=>{quoteCalc();const it=items().find(x=>x.id===$('qFor').value);const rows=[...$('qTable').rows].map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('\n');copy(`CBD Electrics: electrical quote\nFor: ${it?it.name:''}\n\n${rows}\nTotal (excluding VAT): ${$('qTotal').textContent}\n\nValid for 30 days.`,$('qMsg'))});
+RF.forEach(i=>$(i).addEventListener('input',()=>{roi();save();snap()}));
+$('v-pack').addEventListener('change',e=>{const k=e.target.dataset.ready;if(!k)return;st.ready=e.target.checked?[...new Set([...st.ready,k])]:st.ready.filter(x=>x!==k);ready();save();snap()});
+$('v-auto').addEventListener('change',e=>{st.auto=st.auto||{};const k=e.target.dataset.aon||e.target.dataset.amode;if(!k)return;const a=Object.assign({on:true,mode:'ask'},st.auto[k]);if(e.target.dataset.aon)a.on=e.target.checked;else a.mode=e.target.value;st.auto[k]=a;save();snap();autoView()});
+$('v-setup').addEventListener('input',readSettings);
+$('v-setup').addEventListener('change',readSettings);
+$('dlCall').addEventListener('click',startCall);
+$('dlBack').addEventListener('click',()=>{$('dlNum').value=$('dlNum').value.slice(0,-1)});
+$('dlEnd').addEventListener('click',endCall);
+$('dlSave').addEventListener('click',saveCall);
+$('dlClose').addEventListener('click',()=>{clearInterval(dialT);$('dial').close()});
+$('dial').addEventListener('close',()=>clearInterval(dialT));
+addEventListener('claude:export',e=>e.detail.setRows('#projRows',visible().map(p=>({Project:p.name,Area:p.place,'Fit score':p.score,Stage:p.stage,Developer:p.dev,'Main contractor':p.mc,Phone:(CT[p.id]||{}).tel||'',Email:(CT[p.id]||{}).email||'',Why:p.why,Source:p.src}))));
+const H=window.claude?.hot;
+if(H&&H.ready)H.ready(boot);else boot(H?.data);
+
+}
+</script>
+</body>
+</html>
