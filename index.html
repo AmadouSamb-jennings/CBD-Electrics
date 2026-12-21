@@ -21,6 +21,10 @@ button{cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:1
 :focus-visible{outline:3px solid var(--p);outline-offset:2px}
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ptiles .tile b{font-size:36px;color:var(--p)}
+.prophero{margin-bottom:16px}.prophero p{margin:6px 0 0;color:var(--mute)}
+.terms{margin:0;padding-left:18px}.terms li{margin:8px 0}
+.propnext{margin-top:24px;border-color:var(--p)}.propnext p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -234,6 +238,55 @@ select{min-height:44px;border:1px solid var(--line);border-radius:10px;backgroun
     <div class="card"><h2>Sources it checks every night</h2><ul class="src" id="srcList"></ul></div>
   </div>
   <p class="note">Figures and times in the log are example output for the demo. The sources are real.</p>
+</section>
+<section class="view" id="v-prop" hidden>
+  <div class="ph"><h1>Proposal</h1><p>Prepared for CBD Electrics Ltd by AJ, Whetora AI Systems. 21 December 2026, valid for 30 days.</p></div>
+  <div class="card prophero"><h2>Everything in this demo, set up and run for CBD</h2><p>I set it up around CBD's trade, area and rates, keep it running every day, and you only pay a share when it wins you work.</p></div>
+  <div class="tiles ptiles">
+    <div class="tile"><b>£99</b><span>a month. 3-month minimum, first month paid on signing</span></div>
+    <div class="tile"><b>5%</b><span>of any job you win through the system, paid within 7 days of you being paid</span></div>
+    <div class="tile"><b>£250</b><span>setup, only due once you've won your first job through the system</span></div>
+  </div>
+  <h2 class="sec">What you get</h2>
+  <ul class="human">
+    <li><b>New projects found for you</b>Planning approvals, tenders and fit-outs across Kent and London, scored for CBD</li>
+    <li><b>The person to call</b>Decision-maker, published number and email, and what to say</li>
+    <li><b>Follow-ups done for you</b>Emails sent from your address and call reminders, stopped when they reply</li>
+    <li><b>No more voicemail</b>Your phone rings first. If you can't answer, your assistant takes the details and texts you</li>
+    <li><b>Quotes in minutes</b>Itemised from your own rates, then chased on day 2, 7 and 14</li>
+    <li><b>Getting approved</b>Your paperwork kept ready for each builder's approved list</li>
+    <li><b>Weekly summary</b>Your best new jobs in your inbox every Monday</li>
+    <li><b>Setup and support</b>I set it all up and keep it running. You just use it</li>
+  </ul>
+  <h2 class="sec">What the 5% looks like</h2>
+  <div class="card"><div class="out">
+    <div><span>A £2,500 job</span><b>£125</b></div>
+    <div><span>A £10,000 job</span><b>£500</b></div>
+    <div><span>A £35,000 package</span><b>£1,750</b></div>
+  </div><p class="note" style="margin-bottom:0">You keep 95% of every job, and you only pay the share once the client has paid you. If it's paid in stages, so is the 5%.</p></div>
+  <h2 class="sec">How it runs</h2>
+  <ul class="human">
+    <li><b>Week 1</b>Set up around CBD: areas, job types, rates, phone and email connected</li>
+    <li><b>Week 2</b>Live. First leads, emails and calls handled</li>
+    <li><b>Month 3</b>We review the results together. After that, it's month to month</li>
+  </ul>
+  <h2 class="sec">The small print</h2>
+  <div class="card"><ul class="terms">
+    <li><b>Minimum term:</b> 3 months at £99 a month. After that it rolls monthly, and either of us can stop with 30 days' notice.</li>
+    <li><b>What counts for the 5%:</b> jobs from leads the system found, or calls your assistant took. Your existing customers don't count. Every lead is logged, so there's always a record.</li>
+    <li><b>Setup fee:</b> £250, due once you've won your first job through the system. If you never do, you never pay it.</li>
+    <li><b>Voice assistant:</b> up to 150 minutes of calls a month included.</li>
+    <li><b>Changes:</b> anything beyond the agreed setup is quoted separately before any work starts.</li>
+  </ul></div>
+  <h2 class="sec">Refer a contractor, get paid</h2>
+  <div class="card"><p style="margin-top:0">Know a builder, plumber, roofer or another trade who'd get value from this? Send them my way. For anyone you refer who signs up:</p>
+  <div class="tiles ptiles" style="margin-bottom:12px">
+    <div class="tile"><b>20%</b><span>of everything they pay me in their first year</span></div>
+    <div class="tile"><b>10%</b><span>of everything they pay me after that, for as long as they stay</span></div>
+  </div>
+  <div class="out" style="margin-top:0"><div><span>Example: they pay £1,000 setup and £197 a month</span><b></b></div><div><span>You get in year one</span><b>£673</b></div><div><span>You get every year after that</span><b>£236</b></div></div>
+  <p class="note" style="margin-bottom:0">Paid to you each month, once they've paid me. You can take it as cash or as money off your own bill.</p></div>
+  <div class="card propnext"><h2>Next step</h2><p>If you're happy, I'll send a one-page agreement and get CBD set up straight after.</p><p class="meta" style="margin:0">AJ · Whetora AI Systems · aj@whetora.com</p></div>
 </section>
 
 <style>
@@ -784,6 +837,7 @@ const VS={belgrove:'£25k–£60k',ormside:'£90k–£160k',smithfield:'£30k–
 const DAYS=[0,1,5,8,12];
 const STG=['Not contacted','Contacted','Replied','Quote sent','Won'];
 const IC={
+ prop:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13l2 2 4-4"/>',
  week:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
  find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
  follow:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
@@ -801,7 +855,7 @@ const IC={
  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
  mail:'<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
  note:'<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'};
-const NAV=[['week','This week'],['find','Find work'],['follow','Follow-ups'],['calls','Calls'],['quotes','Quotes'],['pack','Get approved'],null,['how','How it works'],['setup','Settings'],['auto','Autopilot']];
+const NAV=[['week','This week'],['find','Find work'],['follow','Follow-ups'],['calls','Calls'],['quotes','Quotes'],['pack','Get approved'],null,['how','How it works'],['setup','Settings'],['auto','Autopilot'],['prop','Proposal']];
 const TL={
  ormside:[['Aug 2026','Public exhibition and design statement by Tailored Living Solutions'],['Sep 2026','Planning application submitted to Southwark (26/AP/2700)'],['14 Dec 2026','Approved unanimously by councillors'],['Now','No main contractor named. Developer choosing its team'],['Next','Main contractor appointed, then electrical package tendered']],
  blackheath:[['Mar 2025','Planning application submitted by Acorn Property Group'],['Jan 2026','Deferred by Lewisham councillors'],['10 Dec 2026','Approved at the second committee'],['Now','No contractor named publicly'],['Next','Contractor appointed and packages tendered']],
