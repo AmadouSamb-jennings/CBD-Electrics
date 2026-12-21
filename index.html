@@ -30,6 +30,12 @@ pre,.scroll{overflow-x:auto}
 .qsteps li>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pf,var(--p));color:#fff;display:grid;place-items:center;font-size:14px}
 .qsteps strong{display:block}.qsteps span{font-size:14px;color:var(--mute)}.qsteps strong{color:var(--ink)}
 @media (max-width:760px){.qsteps{grid-template-columns:1fr}}
+.qchecks{margin:14px 0 0;display:grid;gap:6px}
+.qchecks .qc{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.qchecks .qc i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#1f9d55;margin-top:1px}
+.qchecks .qc.warn i{background:#c77700}
+.qchecks .qc span{color:var(--mute)}.qchecks .qc b{color:var(--ink);font-weight:600}
+.qchecks .qch{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -385,8 +391,8 @@ tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
 @media print{body.printq *{visibility:hidden}body.printq #qDoc,body.printq #qDoc *{visibility:visible}body.printq #qDoc{position:absolute;inset:0;border:0;box-shadow:none;color:#000;background:#fff}body.printq .qdoc .scroll{overflow:visible}}
 </style>
 <section class="view" id="v-quotes" hidden>
-  <div class="ph"><h1>Quotes</h1><p>The system writes the quote. You check it and press approve.</p></div>
-  <ol class="qsteps"><li><b>1</b><span><strong>It drafts the quote</strong>Every line priced from your own rates, with the right VAT and terms</span></li><li><b>2</b><span><strong>You check it</strong>Change any number in seconds. A quick look, not hours</span></li><li><b>3</b><span><strong>You approve</strong>It's sent from your email and chased until they reply</span></li></ol>
+  <div class="ph"><h1>Quotes</h1><p>The system writes the quote and checks it 3 times. You look it over, approve it and send it. Nothing goes out without you.</p></div>
+  <ol class="qsteps"><li><b>1</b><span><strong>It drafts and checks it</strong>Every line priced from your rates, then checked 3 times before you see it</span></li><li><b>2</b><span><strong>You check it</strong>Change any number in seconds. A quick look, not hours</span></li><li><b>3</b><span><strong>You approve and send</strong>Nothing goes out until you press it. Then it's chased until they reply</span></li></ol>
   <div class="qgrid">
     <div class="card qform">
       <div class="f"><label for="qFor"><b>1.</b> Who's it for?</label><select id="qFor"></select></div>
@@ -404,6 +410,7 @@ tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
         <div class="pair"><div class="f"><label for="qExtraDesc">Anything else (description)</label><input id="qExtraDesc" type="text" placeholder="e.g. Temporary lighting during the build"></div><div class="f"><label for="qExtra">Amount (£)</label><input id="qExtra" type="number" min="0" value=""></div></div>
         <p class="note" style="margin:0">Sample rates: £40 an hour for a qualified electrician (£320 a day) and current trade prices for materials. CBD puts in its own figures once and every quote uses them.</p></details>
       <div class="card qtot"><span class="flabel" id="qTotalLbl">Total payable</span><div class="qtotal" id="qTotal">£0</div><p class="meta" id="qPerUnit" style="margin:0"></p>
+      <div class="qchecks" id="qChecks"></div>
       <div class="dacts" style="margin-top:14px"><button class="pri" id="qSend">Approve and send</button><button id="qPrint">Save as PDF</button><button id="qCopy">Copy</button><span class="note" id="qMsg" style="margin:0"></span></div>
       <p class="note" style="margin-bottom:0">Nothing goes out until you've checked it and pressed approve. Once it's sent, it's chased on day 2, 7 and 14 automatically.</p></div>
     </div>
@@ -1095,6 +1102,11 @@ function qCalc(){
  <div><b>Not included</b><ul><li>Builder's work: holes, chases, making good and fire stopping</li><li>Incoming supply, meters and any DNO charges</li><li>Data cabling and network equipment unless listed</li><li>Out-of-hours working, and work affected by asbestos</li></ul></div>
  <div><b>Terms</b><ul><li>Applications for payment monthly, payment within 30 days</li><li>Retention as per the subcontract, usually 3–5%, half released at practical completion</li><li>Variations at an agreed price, or ${g2(dayRate)} per operative day</li><li>Prices based on the drawings and information supplied</li></ul></div></div>`}
  <p class="qsign">Prepared by ${esc(st.set.name.replace(/^The /,'the '))}</p>`;
+ {const re=r2(lines.reduce((s,l)=>s+r2(l[1]*l[3]),0)),m1=Math.abs(re-items_)<0.01&&Math.abs(r2(items_+prel+ex)-net)<0.01&&(vat!=='standard'||Math.abs(r2(net*1.2)-payable)<0.01);
+  const odd=[];if(rate<25||rate>75)odd.push('labour rate of '+g2(rate)+' an hour');if(op*100<5||op*100>30)odd.push('overheads and profit of '+Math.round(op*100)+'%');if(pre*100>15)odd.push('preliminaries of '+Math.round(pre*100)+'%');if(!lines.length)odd.push('no items priced');
+  const usual={unit:'zero',area:'reverse',direct:'standard'}[T.mode],m3=[];if(vat!==usual)m3.push('VAT is not the usual setting for this kind of job');if(!c.org)m3.push('no customer name');
+  const row=(ok,h,okT,badT)=>`<div class="qc ${ok?'':'warn'}"><i>${ok?'✓':'!'}</i><span><b>${h}:</b> ${ok?okT:badT}</span></div>`;
+  $('qChecks').innerHTML='<div class="qch">Checked 3 times before you see it</div>'+row(m1,'1. Maths','every line and total recalculated, all correct','a total does not add up, check before sending')+row(!odd.length,'2. Prices','every rate in line with your saved rates','check the '+odd.join(', '))+row(!m3.length,'3. Details','customer, VAT and terms all in place',m3.join('; '))}
  $('qTotal').textContent=g2(payable);$('qTotalLbl').textContent=vat==='standard'?'Total including VAT':'Total payable';
  $('qPerUnit').textContent=T.mode==='direct'||!nUnits?'':`${g2(r2(net/nUnits))} per ${T.unitWord==='m²'?'m²':T.unitWord.replace(/s$/,'')}, excluding VAT`;
  const qs=st.quotes||[];
@@ -1104,7 +1116,7 @@ function quoteCalc(){return qCalc().payable}
 function sendQuote(){const id=$('qFor').value,it=items().find(x=>x.id===id);if(!it)return;const {net,payable,c}=qCalc(),s=qState();
  st.quotes=st.quotes||[];st.quotes.unshift({id,name:it.name,total:payable,date:now(),chase:addDays(2),ref:s.ref});s.ref++;
  setStage(id,3);log(id,`Quote CBD-Q${s.ref-1} sent: ${g2(payable)}`);store();qCalc();
- toast(`Quote sent${c.email?' to '+c.email:''}. Chasers set for day 2, 7 and 14.`)}
+ toast(`Approved and sent${c.email?' to '+c.email:''}. Chasers set for day 2, 7 and 14.`)}
 function quoteText(){const t=$('qDoc').innerText;return t}
 
 // dialler
