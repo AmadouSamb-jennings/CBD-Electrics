@@ -25,6 +25,11 @@ pre,.scroll{overflow-x:auto}
 .prophero{margin-bottom:16px}.prophero p{margin:6px 0 0;color:var(--mute)}
 .terms{margin:0;padding-left:18px}.terms li{margin:8px 0}
 .propnext{margin-top:24px;border-color:var(--p)}.propnext p{margin:6px 0}
+.qsteps{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qsteps li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qsteps li>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pf,var(--p));color:#fff;display:grid;place-items:center;font-size:14px}
+.qsteps strong{display:block}.qsteps span{font-size:14px;color:var(--mute)}.qsteps strong{color:var(--ink)}
+@media (max-width:760px){.qsteps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -380,7 +385,8 @@ tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
 @media print{body.printq *{visibility:hidden}body.printq #qDoc,body.printq #qDoc *{visibility:visible}body.printq #qDoc{position:absolute;inset:0;border:0;box-shadow:none;color:#000;background:#fff}body.printq .qdoc .scroll{overflow:visible}}
 </style>
 <section class="view" id="v-quotes" hidden>
-  <div class="ph"><h1>Quotes</h1><p>Pick the job and the size. The quote is built line by line from CBD's own labour rate and materials prices, laid out the way a main contractor expects: itemised, with exclusions, terms and the right VAT wording.</p></div>
+  <div class="ph"><h1>Quotes</h1><p>The system writes the quote. You check it and press approve.</p></div>
+  <ol class="qsteps"><li><b>1</b><span><strong>It drafts the quote</strong>Every line priced from your own rates, with the right VAT and terms</span></li><li><b>2</b><span><strong>You check it</strong>Change any number in seconds. A quick look, not hours</span></li><li><b>3</b><span><strong>You approve</strong>It's sent from your email and chased until they reply</span></li></ol>
   <div class="qgrid">
     <div class="card qform">
       <div class="f"><label for="qFor"><b>1.</b> Who's it for?</label><select id="qFor"></select></div>
@@ -390,7 +396,7 @@ tr.tot td{font-weight:700;font-size:20px;border-bottom:0;padding-top:14px}
         <button data-qt="office" aria-pressed="false"><b>Office or shop fit-out</b><small>Priced by floor area</small></button>
         <button data-qt="rewire" aria-pressed="false"><b>Commercial rewire</b><small>Priced by floor area</small></button>
         <button data-qt="eicr" aria-pressed="false"><b>Landlord safety checks</b><small>EICRs, priced each</small></button></div></div>
-      <div class="f" id="qHowWrap"><label for="qQty"><b>3.</b> <span id="qUnit">How many flats?</span></label><input id="qQty" type="number" min="0" inputmode="numeric" value="12"></div>
+      <div class="f" id="qHowWrap"><label for="qQty"><b>3.</b> <span id="qUnit">How many flats?</span></label><input id="qQty" type="number" min="0" inputmode="numeric" value="4"></div>
       <details class="rates" id="qItemsWrap"><summary>What's in each one</summary><div id="qItems" class="qitems"></div><p class="note" style="margin:0">Taken off the drawings. Change any count and the quote updates.</p></details>
       <details class="rates"><summary>CBD's rates, VAT and extras</summary>
         <div class="pair"><div class="f"><label for="qRate">Labour rate (£ per hour)</label><input id="qRate" type="number" min="0" step="0.5" value="40"></div><div class="f"><label for="qOP">Overheads and profit (%)</label><input id="qOP" type="number" min="0" value="15"></div></div>
@@ -816,7 +822,7 @@ const ORG=/^(Precis|Galliford|Bellway|Ebbsfleet|Hydrogen)/;
 let sc='mc',timer=null;
 const QF=['qProj','qType','qQty','qRate','qTest','qPre','qMar'];
 const RF=['rLeads','rInv','rWin','rAvg','rMar','rCost'];
-const KEY='cbdRadar3';
+const KEY='cbdRadar4';
 const DEF={set:{dist:60,areas:Object.values(AREAS).flat(),types:['resi','fitout','refurb'],min:'5',early:true,mc:true,site:false,day:'Monday 7am',to:'office@cbd-electrics.example',urgent:true,crm:true,name:'The CBD Electrics team',phone:'Add CBD\'s number'},pipe:{},added:[],quote:{},ready:['niceic'],roi:{},inbound:[]};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -987,7 +993,7 @@ function playCall(k){stopPlay();const box=$('cv-'+k),m=CALLS[k].m;box.hidden=fal
 // ---------- Quotes: itemised build-up ----------
 // Each item: [id, description, unit, labour hours per item, materials £ per item (trade cost), quantity per dwelling / per m² / per job]
 const TPL={
- flat:{name:'New-build flats',unitWord:'flats',howMany:'How many flats?',mode:'unit',vat:'zero',defQty:12,prelims:5,items:[
+ flat:{name:'New-build flats',unitWord:'flats',howMany:'How many flats?',mode:'unit',vat:'zero',defQty:4,prelims:5,items:[
   ['dsock','Double socket outlets, first and second fix','nr',0.6,14,12],
   ['light','Lighting points with builder-standard fittings','nr',0.5,20,10],
   ['sw','Light switches','nr',0.3,8,8],
@@ -999,7 +1005,7 @@ const TPL={
   ['cu','Consumer unit, RCBO board with surge protection','nr',3.0,380,1],
   ['door','Door entry handset','nr',1.0,85,1],
   ['test','Testing, inspection and certificate (EIC)','nr',2.5,0,1]]},
- house:{name:'New-build houses',unitWord:'houses',howMany:'How many houses?',mode:'unit',vat:'zero',defQty:8,prelims:5,items:[
+ house:{name:'New-build houses',unitWord:'houses',howMany:'How many houses?',mode:'unit',vat:'zero',defQty:2,prelims:5,items:[
   ['dsock','Double socket outlets, first and second fix','nr',0.6,14,20],
   ['light','Lighting points with builder-standard fittings','nr',0.5,20,16],
   ['sw','Light switches','nr',0.3,8,14],
@@ -1012,7 +1018,7 @@ const TPL={
   ['ev','EV charge point, 7kW (Part S)','nr',3.0,450,1],
   ['cu','Consumer unit, RCBO board with surge protection','nr',3.0,380,1],
   ['test','Testing, inspection and certificate (EIC)','nr',3.5,0,1]]},
- office:{name:'Office or shop fit-out',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:500,prelims:7,items:[
+ office:{name:'Office or shop fit-out',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:200,prelims:7,items:[
   ['cont','Containment: trunking and tray','m²',0.05,3,1],
   ['lgt','LED lighting and lighting controls','m²',0.08,9,1],
   ['em','Emergency lighting','m²',0.015,2.5,1],
@@ -1021,7 +1027,7 @@ const TPL={
   ['fa','Fire alarm alterations','m²',0.02,2.5,1],
   ['db','Distribution board, 3-phase, with sub-mains','job',12,1800,1],
   ['tst','Testing, inspection and certification','m²',0.012,0,1]]},
- rewire:{name:'Commercial rewire',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:300,prelims:8,items:[
+ rewire:{name:'Commercial rewire',unitWord:'m²',howMany:'Floor area (m²)',mode:'area',vat:'reverse',defQty:200,prelims:8,items:[
   ['strip','Strip out and make safe existing installation','m²',0.04,0.5,1],
   ['cont','Containment: trunking and tray','m²',0.05,3,1],
   ['lgt','LED lighting and lighting controls','m²',0.08,9,1],
@@ -1039,6 +1045,7 @@ const r2=n=>Math.round(n*100+Number.EPSILON*100)/100;
 const g2=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 function qState(){st.quote=st.quote&&st.quote.v===2?st.quote:{v:2,qt:'flat',qty:{},per:{},rate:40,op:15,pre:{},vat:{},extra:0,extraDesc:'',ref:Math.floor(100+Math.random()*900)};return st.quote}
+function qtFor(id){const p=P.find(x=>x.id===id);if(p)return /retrofit|refurb/i.test(p.type)?'rewire':/office|industrial|fit/i.test(p.type)&&!/resi|flat|home|house|co-living/i.test(p.type)?'office':/flat|co-living|apartment|studio/i.test(p.type)?'flat':'house';if(id==='in-ll')return 'eicr';return 'flat'}
 function qOptions(){const it=items();$('qFor').innerHTML=it.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
 function qCustomer(id){const p=P.find(x=>x.id===id),c=CT[id]||{};
  if(p){const who=named(id);return {org:org(p),who:who||'',email:c.email||'',kind:p.open?'developer':'contractor'}}
@@ -1120,7 +1127,7 @@ function badges(){const due=items().filter(i=>{const s=pp(i.id).s;return s>0&&s<
  document.querySelectorAll('[data-bd=follow]').forEach(b=>b.textContent=due||'');
  document.querySelectorAll('[data-bd=find]').forEach(b=>b.textContent=visible().length);
  document.querySelectorAll('[data-bd=calls]').forEach(b=>b.textContent=Object.keys(CI).length)}
-function refresh(){badges();if(view==='week')week();if(view==='find')find();if(view==='follow')follow();if(view==='auto')autoView();if(view==='calls')callsView();if(view==='quotes'){const keep=$('qFor').value;qOptions();if(keep&&[...$('qFor').options].some(o=>o.value===keep))$('qFor').value=keep;qRender()}if(cur&&$('det').open)openLead(cur.id,true)}
+function refresh(){badges();if(view==='week')week();if(view==='find')find();if(view==='follow')follow();if(view==='auto')autoView();if(view==='calls')callsView();if(view==='quotes'){const keep=$('qFor').value;qOptions();if(keep&&[...$('qFor').options].some(o=>o.value===keep))$('qFor').value=keep;else qt=qtFor($('qFor').value);qRender()}if(cur&&$('det').open)openLead(cur.id,true)}
 function render(){refresh();mail()}
 function go(v){view=v;document.querySelectorAll('.nv').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v?'page':'false'));
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
@@ -1187,7 +1194,7 @@ document.addEventListener('click',e=>{
  if(D.chase){log(D.chase,'Quote chaser sent');store();toast('Chaser sent. The next one is scheduled.');return}
  if(D.done){advance(D.done);if(D.done.startsWith('in-')||!P.some(p=>p.id===D.done))log(D.done,'Marked done');store();return}
  if(D.stage){setStage(D.stage,+D.to);log(D.stage,'They replied');store();toast('Moved to Replied. Next step: send the quote.');return}
- if(D.quote){if($('det').open)$('det').close();go('quotes');qOptions();$('qFor').value=D.quote;const p=P.find(x=>x.id===D.quote);if(p)qt=/retrofit|refurb/i.test(p.type)?'rewire':/office|industrial|fit/i.test(p.type)&&!/resi|flat|home|house/i.test(p.type)?'office':/flat|co-living|apartment|studio/i.test(p.type)?'flat':'house';else if(D.quote==='in-ll')qt='eicr';else if(D.quote==='in-mc')qt='flat';qRender();save();snap();return}
+ if(D.quote){if($('det').open)$('det').close();go('quotes');qOptions();$('qFor').value=D.quote;qt=qtFor(D.quote);qRender();save();snap();return}
  if(D.piGo!=null){pi=+D.piGo;planText();$('planCard').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(D.pi!=null&&t.classList.contains('pstep')){pi=+D.pi;planText();return}
  if(D.note){const v=$('noteIn').value.trim();if(v){log(D.note,'Note: '+v);store()}return}
@@ -1209,7 +1216,7 @@ $('sortSel').addEventListener('change',e=>{sort=e.target.value;find()});
 $('fToggle').addEventListener('click',()=>{showOut=!showOut;find()});
 $('pReset').addEventListener('click',()=>{st.pipe={};st.added=[];st.inbound=[];st.auto={};st.act={};st.quotes=[];store();toast('Demo reset.')});
 $('v-quotes').addEventListener('input',e=>{if(e.target.closest('.qform')){qCalc();save();snap()}});
-$('qFor').addEventListener('change',()=>{qCalc();save();snap()});
+$('qFor').addEventListener('change',()=>{qt=qtFor($('qFor').value);qRender();save();snap()});
 $('qSend').addEventListener('click',sendQuote);
 $('qCopy').addEventListener('click',()=>{qCalc();copy($('qDoc').innerText,$('qMsg'))});
 $('qPrint').addEventListener('click',()=>{qCalc();document.body.classList.add('printq');window.print();setTimeout(()=>document.body.classList.remove('printq'),500)});
